@@ -1,0 +1,18 @@
+{
+  "value": [
+    {
+      "id": "aaaaaaaa-1111-2222-3333-444444444444",
+      "displayName": "Sales",
+      "description": "Sales reporting",
+      "type": "Workspace",
+      "capacityId": "cccccccc-1111-2222-3333-444444444444"
+    },
+    {
+      "id": "bbbbbbbb-1111-2222-3333-444444444444",
+      "displayName": "Operations",
+      "description": "",
+      "type": "Workspace",
+      "capacityId": "cccccccc-1111-2222-3333-444444444444"
+    }
+  ]
+}

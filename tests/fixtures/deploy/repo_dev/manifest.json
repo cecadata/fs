@@ -1,0 +1,36 @@
+{
+  "_comment": "A fictional dev-literal deploy repo for the parameter tests (#81). Not a recording: built from the fabric-cicd parameter.yml find_replace shape and the Fabric git-integration item formats as fs knows them. All ids are fictional repeated-letter ids. Materialized per test by tests/conftest.py materialize_pbip.",
+  "folders": [
+    {
+      "folder": "Sales.SemanticModel",
+      "platform": {
+        "metadata": { "type": "SemanticModel", "displayName": "Sales" },
+        "config": { "version": "2.0", "logicalId": "00000000-0000-0000-0000-0000000000a1" }
+      }
+    },
+    { "folder": "Sales.SemanticModel/definition/tables" },
+    {
+      "folder": "Load Sales.Notebook",
+      "platform": {
+        "metadata": { "type": "Notebook", "displayName": "Load Sales" },
+        "config": { "version": "2.0", "logicalId": "00000000-0000-0000-0000-0000000000a3" }
+      }
+    },
+    {
+      "folder": "Daily Load.DataPipeline",
+      "platform": {
+        "metadata": { "type": "DataPipeline", "displayName": "Daily Load" },
+        "config": { "version": "2.0", "logicalId": "00000000-0000-0000-0000-0000000000a4" }
+      }
+    }
+  ],
+  "files": {
+    "README.md": "A fictional repo. Not an item folder, so a stage leaves it out.\n",
+    "parameter.yml": "# Fictional. The fabric-cicd find_replace shape; the keys of replace_value are envs.\nfind_replace:\n  # The workspace a notebook and a pipeline name.\n  - find_value: \"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa\"\n    replace_value:\n      prod: \"bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb\"\n    item_type: [Notebook, DataPipeline]\n  # The default lakehouse of one notebook. An upper-case env key.\n  - find_value: \"cccccccc-cccc-cccc-cccc-cccccccccccc\"\n    replace_value:\n      PROD: \"dddddddd-dddd-dddd-dddd-dddddddddddd\"\n    item_type: Notebook\n    item_name: Load Sales\n  # The connection of the pipeline, by file path.\n  - find_value: \"eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee\"\n    replace_value:\n      prod: \"ffffffff-ffff-ffff-ffff-ffffffffffff\"\n    file_path: \"/Daily Load.DataPipeline/pipeline-content.json\"\n  # The server parameter of the model, as a regex: group 1 is replaced.\n  - find_value: 'expression Server = \"([^\"]+)\"'\n    replace_value:\n      prod: \"prod-sql.example.invalid\"\n    item_type: SemanticModel\n    is_regex: \"true\"\n  # The database parameter of the model.\n  - find_value: \"SalesDev\"\n    replace_value:\n      prod: \"SalesProd\"\n    file_path: \"Sales.SemanticModel/definition/*.tmdl\"\n",
+    "Sales.SemanticModel/definition.pbism": "{\n  \"version\": \"4.0\",\n  \"settings\": {}\n}\n",
+    "Sales.SemanticModel/definition/expressions.tmdl": "expression Server = \"dev-sql.example.invalid\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]\n\tlineageTag: 00000000-0000-0000-0000-0000000000b1\n\nexpression Database = \"SalesDev\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]\n\tlineageTag: 00000000-0000-0000-0000-0000000000b2\n",
+    "Sales.SemanticModel/definition/tables/Sales.tmdl": "table Sales\n\tlineageTag: 00000000-0000-0000-0000-0000000000b3\n\n\tcolumn Amount\n\t\tdataType: double\n\t\tlineageTag: 00000000-0000-0000-0000-0000000000b4\n\t\tsummarizeBy: sum\n\t\tsourceColumn: Amount\n\n\tpartition Sales = m\n\t\tmode: import\n\t\tsource =\n\t\t\t\tlet\n\t\t\t\t    Source = Sql.Database(Server, Database),\n\t\t\t\t    Sales = Source{[Schema=\"dbo\",Item=\"Sales\"]}[Data]\n\t\t\t\tin\n\t\t\t\t    Sales\n",
+    "Load Sales.Notebook/notebook-content.py": "# Fabric notebook source\n\n# METADATA ********************\n\n# META {\n# META   \"kernel_info\": {\n# META     \"name\": \"synapse_pyspark\"\n# META   },\n# META   \"dependencies\": {\n# META     \"lakehouse\": {\n# META       \"default_lakehouse\": \"cccccccc-cccc-cccc-cccc-cccccccccccc\",\n# META       \"default_lakehouse_name\": \"Sales_LH\",\n# META       \"default_lakehouse_workspace_id\": \"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa\"\n# META     }\n# META   }\n# META }\n\n# CELL ********************\n\ndf = spark.read.table(\"Sales_LH.orders\")\n",
+    "Daily Load.DataPipeline/pipeline-content.json": "{\n  \"properties\": {\n    \"activities\": [\n      {\n        \"name\": \"Run Load Sales\",\n        \"type\": \"TridentNotebook\",\n        \"typeProperties\": {\n          \"notebookId\": \"00000000-0000-0000-0000-0000000000a3\",\n          \"workspaceId\": \"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa\"\n        }\n      },\n      {\n        \"name\": \"Copy Orders\",\n        \"type\": \"Copy\",\n        \"externalReferences\": { \"connection\": \"eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee\" }\n      }\n    ]\n  }\n}\n"
+  }
+}

@@ -1,0 +1,487 @@
+{
+  "answer": {
+    "anyOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "failed_at": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "item_id": {
+            "type": [
+              "string"
+            ]
+          },
+          "model": {
+            "type": [
+              "string"
+            ]
+          },
+          "note": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "profile": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "state": {
+            "type": [
+              "string"
+            ]
+          },
+          "type": {
+            "type": [
+              "string"
+            ]
+          },
+          "why": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "failed": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "match": {
+                    "anyOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "cause": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "class": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "code": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "command": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "contribute": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "fix": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          },
+                          "matched": {
+                            "type": [
+                              "boolean"
+                            ]
+                          },
+                          "matched_code": {
+                            "type": [
+                              "null"
+                            ]
+                          },
+                          "raw": {
+                            "type": [
+                              "string"
+                            ]
+                          },
+                          "title": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "cause",
+                          "class",
+                          "code",
+                          "command",
+                          "contribute",
+                          "fix",
+                          "matched",
+                          "matched_code",
+                          "raw",
+                          "title"
+                        ]
+                      }
+                    ],
+                    "type": [
+                      "null",
+                      "object"
+                    ]
+                  },
+                  "pattern": {
+                    "type": [
+                      "string"
+                    ]
+                  },
+                  "runs": {
+                    "type": [
+                      "integer"
+                    ]
+                  }
+                },
+                "required": [
+                  "failed",
+                  "match",
+                  "pattern",
+                  "runs"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "workspace": {
+            "type": [
+              "string"
+            ]
+          },
+          "workspace_id": {
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "failed_at",
+          "item_id",
+          "model",
+          "note",
+          "profile",
+          "schema_version",
+          "state",
+          "type",
+          "why",
+          "workspace",
+          "workspace_id"
+        ]
+      }
+    ],
+    "type": [
+      "object"
+    ]
+  },
+  "command": "fs why",
+  "error": {
+    "anyOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "ambiguous"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "config"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "item"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "profile"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "refresh"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "scope"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "usage"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "workspace"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      }
+    ],
+    "type": [
+      "object"
+    ]
+  },
+  "exit_codes": [
+    0,
+    1,
+    2
+  ],
+  "format": 9
+}

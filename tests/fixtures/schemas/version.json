@@ -1,0 +1,111 @@
+{
+  "answer": {
+    "anyOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "version": {
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "schema_version",
+          "version"
+        ]
+      }
+    ],
+    "type": [
+      "object"
+    ]
+  },
+  "command": "fs version",
+  "error": {
+    "anyOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "config"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "usage"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      }
+    ],
+    "type": [
+      "object"
+    ]
+  },
+  "exit_codes": [
+    0,
+    2
+  ],
+  "format": 9
+}

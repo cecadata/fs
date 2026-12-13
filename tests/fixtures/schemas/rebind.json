@@ -1,0 +1,990 @@
+{
+  "answer": {
+    "anyOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "changes": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "after": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "before": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "what": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "after",
+                    "before",
+                    "what"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "does": {
+            "type": [
+              "string"
+            ]
+          },
+          "journal_ids": {
+            "items": {
+              "type": [
+                "integer"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "operation": {
+            "type": [
+              "string"
+            ]
+          },
+          "profile": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "stage": {
+            "type": [
+              "string"
+            ]
+          },
+          "status": {
+            "enum": [
+              "done"
+            ],
+            "type": [
+              "string"
+            ]
+          },
+          "warnings": {
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "workspace": {
+            "type": [
+              "string"
+            ]
+          },
+          "workspace_id": {
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "changes",
+          "does",
+          "journal_ids",
+          "operation",
+          "profile",
+          "schema_version",
+          "stage",
+          "status",
+          "warnings",
+          "workspace",
+          "workspace_id"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "changes": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "after": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "before": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "what": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "after",
+                    "before",
+                    "what"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "does": {
+            "type": [
+              "string"
+            ]
+          },
+          "operation": {
+            "type": [
+              "string"
+            ]
+          },
+          "plan_hash": {
+            "type": [
+              "string"
+            ]
+          },
+          "profile": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "stage": {
+            "type": [
+              "string"
+            ]
+          },
+          "status": {
+            "enum": [
+              "planned"
+            ],
+            "type": [
+              "string"
+            ]
+          },
+          "warnings": {
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "workspace": {
+            "type": [
+              "string"
+            ]
+          },
+          "workspace_id": {
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "changes",
+          "does",
+          "operation",
+          "plan_hash",
+          "profile",
+          "schema_version",
+          "stage",
+          "status",
+          "warnings",
+          "workspace",
+          "workspace_id"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "changes": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "after": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "before": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "what": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "after",
+                    "before",
+                    "what"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "does": {
+            "type": [
+              "string"
+            ]
+          },
+          "operation": {
+            "type": [
+              "string"
+            ]
+          },
+          "profile": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "stage": {
+            "type": [
+              "string"
+            ]
+          },
+          "status": {
+            "enum": [
+              "noop"
+            ],
+            "type": [
+              "string"
+            ]
+          },
+          "warnings": {
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "workspace": {
+            "type": [
+              "string"
+            ]
+          },
+          "workspace_id": {
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "changes",
+          "does",
+          "operation",
+          "profile",
+          "schema_version",
+          "stage",
+          "status",
+          "warnings",
+          "workspace",
+          "workspace_id"
+        ]
+      }
+    ],
+    "type": [
+      "object"
+    ]
+  },
+  "command": "fs rebind",
+  "error": {
+    "anyOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "changes": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "after": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "before": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "what": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "after",
+                    "before",
+                    "what"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "does": {
+            "type": [
+              "string"
+            ]
+          },
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "journal_ids": {
+            "items": {
+              "type": [
+                "integer"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "operation": {
+            "type": [
+              "string"
+            ]
+          },
+          "profile": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "stage": {
+            "type": [
+              "string"
+            ]
+          },
+          "status": {
+            "enum": [
+              "failed"
+            ],
+            "type": [
+              "string"
+            ]
+          },
+          "tenant_error": {
+            "type": [
+              "string"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "write"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "warnings": {
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "workspace": {
+            "type": [
+              "string"
+            ]
+          },
+          "workspace_id": {
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "changes",
+          "does",
+          "error",
+          "journal_ids",
+          "operation",
+          "profile",
+          "schema_version",
+          "stage",
+          "status",
+          "unanswered",
+          "warnings",
+          "workspace",
+          "workspace_id"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "changes": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "after": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "before": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "what": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "after",
+                    "before",
+                    "what"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "does": {
+            "type": [
+              "string"
+            ]
+          },
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "operation": {
+            "type": [
+              "string"
+            ]
+          },
+          "plan_hash": {
+            "type": [
+              "string"
+            ]
+          },
+          "profile": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "stage": {
+            "type": [
+              "string"
+            ]
+          },
+          "status": {
+            "enum": [
+              "planned"
+            ],
+            "type": [
+              "string"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "confirm"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "warnings": {
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "workspace": {
+            "type": [
+              "string"
+            ]
+          },
+          "workspace_id": {
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "changes",
+          "does",
+          "error",
+          "operation",
+          "plan_hash",
+          "profile",
+          "schema_version",
+          "stage",
+          "status",
+          "unanswered",
+          "warnings",
+          "workspace",
+          "workspace_id"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "ambiguous"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "config"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "item"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "read-only"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "report"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "scope"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "tenant"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "usage"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "workspace"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "writes-off"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      }
+    ],
+    "type": [
+      "object"
+    ]
+  },
+  "exit_codes": [
+    0,
+    2
+  ],
+  "format": 9
+}

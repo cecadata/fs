@@ -1,0 +1,11 @@
+{
+  "value": [
+    {
+      "id": "dddddddd-1111-2222-3333-444444444444",
+      "name": "Sales",
+      "configuredBy": "operator@example.invalid",
+      "isRefreshable": true,
+      "targetStorageMode": "Abf"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "_comment": "A fictional semantic model with dynamic data sources (#81): a server built from a parameter by concatenation, a parameter whose own value is computed, and a URL built in a let step. Not a recording; TMDL as fs knows the format. Materialized per test by tests/conftest.py materialize_pbip.",
+  "folders": [
+    {
+      "folder": "Orders.SemanticModel",
+      "platform": {
+        "metadata": { "type": "SemanticModel", "displayName": "Orders" },
+        "config": { "version": "2.0", "logicalId": "00000000-0000-0000-0000-0000000000a5" }
+      }
+    },
+    { "folder": "Orders.SemanticModel/definition/tables" }
+  ],
+  "files": {
+    "Orders.SemanticModel/definition/expressions.tmdl": "expression Env = \"dev\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]\n\tlineageTag: 00000000-0000-0000-0000-0000000000c1\n\nexpression Database = \"Orders\" & Env meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]\n\tlineageTag: 00000000-0000-0000-0000-0000000000c2\n",
+    "Orders.SemanticModel/definition/tables/Orders.tmdl": "table Orders\n\tlineageTag: 00000000-0000-0000-0000-0000000000c3\n\n\tpartition Orders = m\n\t\tmode: import\n\t\tsource =\n\t\t\t\tlet\n\t\t\t\t    Source = Sql.Database(\"orders-\" & Env & \".example.invalid\", Database),\n\t\t\t\t    Orders = Source{[Schema=\"dbo\",Item=\"Orders\"]}[Data]\n\t\t\t\tin\n\t\t\t\t    Orders\n",
+    "Orders.SemanticModel/definition/tables/Rates.tmdl": "table Rates\n\tlineageTag: 00000000-0000-0000-0000-0000000000c4\n\n\tpartition Rates = m\n\t\tmode: import\n\t\tsource =\n\t\t\t\tlet\n\t\t\t\t    Url = \"https://rates.example.invalid/\" & Env,\n\t\t\t\t    Source = Json.Document(Web.Contents(Url))\n\t\t\t\tin\n\t\t\t\t    Source\n"
+  }
+}

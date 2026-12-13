@@ -1,0 +1,122 @@
+[project]
+name = "fabricsensei"
+version = "1.0.0"
+description = "FabricSensei: operate Power BI and Microsoft Fabric estates."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "FabricSensei contributors" }]
+keywords = ["power-bi", "fabric", "cli", "pbip"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: System :: Monitoring",
+    "Topic :: Utilities",
+]
+# Each bound stops below the next release that may change what `fs` reads.
+# typer 0.28 dropped `param.type` (`cli/agent_info.py` reads both models);
+# `fs` is tested on typer 0.27 and 0.29, so the next minor is the cap. The
+# others are capped below their next major.
+dependencies = [
+    "typer>=0.12,<0.30",
+    "rich>=13.7,<16",
+    "pyyaml>=6.0,<7",
+    "keyring>=25.0,<26",
+    "msal>=1.31,<2",
+    "httpx>=0.27,<1",
+    # Capped: the demo screenshots in `docs/screens/` are compared byte for
+    # byte, and a new Textual draws other bytes.
+    "textual>=8.2,<8.3",
+    # Windows has no system tz database: with no `tzdata`, `zoneinfo`
+    # resolves no IANA zone, "UTC" included.
+    "tzdata; sys_platform == 'win32'",
+]
+
+# Site pages only. The source repo URL is not here yet: the leak scan refuses
+# its host, and the mirror has no allow row for it.
+[project.urls]
+Homepage = "https://fabricsensei.com"
+Documentation = "https://fabricsensei.com/docs"
+Quickstart = "https://fabricsensei.com/docs/quickstart"
+"Agent contract" = "https://fabricsensei.com/agents.md"
+
+[project.scripts]
+fs = "fabricsensei.cli:app"
+fabric-sensei = "fabricsensei.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=1.4.0",
+    "ruff>=0.5",
+]
+# The release build installs the backend from `uv.lock` and builds with no
+# isolation, so the wheel on PyPI comes from locked tools only.
+build = [
+    "hatchling==1.32.4",
+]
+
+[build-system]
+requires = ["hatchling==1.32.4"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fabricsensei"]
+
+# The sdist is an allow-list too: a build in the development checkout must not
+# take a private file with it (`scripts/`, `docs/adr/`, the agent settings).
+# The wheel is built from the sdist, so `AGENTS.md` and the schemas it
+# force-includes are here. The tests the mirror keeps private are left out.
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "src",
+    "tests",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE",
+    "pyproject.toml",
+]
+exclude = [
+    "tests/test_mirror.py",
+    "tests/test_leak_scan.py",
+    "tests/test_fixtures_clean.py",
+    "__pycache__",
+    "*.pyc",
+]
+
+# `fs --agent-info` reads these two from the package after an install,
+# and from their one place in a checkout. No copy lives in `src`.
+[tool.hatch.build.targets.wheel.force-include]
+"AGENTS.md" = "fabricsensei/AGENTS.md"
+"tests/fixtures/schemas" = "fabricsensei/schemas"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not live'"
+# Textual drives its pilot from an event loop, so every `fs watch` test is a
+# plain `async def`. `auto` rather than a per-test marker: a marker each new
+# test has to remember is one the next test forgets, and a forgotten marker
+# does not fail: it collects the coroutine, never runs it, and reports green.
+asyncio_mode = "auto"
+# A test that hangs prints every thread's stack after 5 minutes, so a CI leg
+# that times out names the test and the line (built into pytest).
+faulthandler_timeout = 300
+markers = [
+    "live: hits a real tenant; own tenant / PPU workspace only, never in CI",
+]
+
+[tool.ruff]
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

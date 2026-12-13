@@ -1,0 +1,27 @@
+{
+  "_source": "from the documented shape, not from a tenant",
+  "value": [
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa0302",
+      "itemId": "aaaaaaaa-aaaa-aaaa-aaaa-000000000003",
+      "jobType": "Execute",
+      "invokeType": "Manual",
+      "status": "InProgress",
+      "failureReason": null,
+      "rootActivityId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa1302",
+      "startTimeUtc": "2026-08-28T07:15:00",
+      "endTimeUtc": null
+    },
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa0301",
+      "itemId": "aaaaaaaa-aaaa-aaaa-aaaa-000000000003",
+      "jobType": "Execute",
+      "invokeType": "Scheduled",
+      "status": "Completed",
+      "failureReason": null,
+      "rootActivityId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa1301",
+      "startTimeUtc": "2026-08-27T07:00:00",
+      "endTimeUtc": "2026-08-27T07:01:30"
+    }
+  ]
+}

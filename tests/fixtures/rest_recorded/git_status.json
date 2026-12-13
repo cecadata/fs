@@ -1,0 +1,29 @@
+{
+  "_comment": "DOCUMENTED SHAPE, NOT RECORDED. The answer of Fabric 'Git - Get Status' (#152), in the shape of its Microsoft Learn reference page: one item changed in the workspace, one in Git. Fictional names, placeholder ids and hashes only.",
+  "workspaceHead": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+  "remoteCommitHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2",
+  "changes": [
+    {
+      "itemMetadata": {
+        "itemIdentifier": {
+          "objectId": "aaaaaaaa-aaaa-aaaa-aaaa-000000000301"
+        },
+        "itemType": "SemanticModel",
+        "displayName": "Sales"
+      },
+      "workspaceChange": "Modified",
+      "conflictType": "None"
+    },
+    {
+      "itemMetadata": {
+        "itemIdentifier": {
+          "logicalId": "aaaaaaaa-aaaa-aaaa-aaaa-000000000402"
+        },
+        "itemType": "Report",
+        "displayName": "Sales Report"
+      },
+      "remoteChange": "Added",
+      "conflictType": "None"
+    }
+  ]
+}

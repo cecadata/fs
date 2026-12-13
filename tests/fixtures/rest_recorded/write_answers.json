@@ -1,0 +1,61 @@
+{
+  "_comment": "DOCUMENTED SHAPE, NOT RECORDED. The answers of the four write calls of v0.5 (#76, #147) and the rows their verify reads, in the shapes of the Microsoft Learn reference pages: Fabric 'Job Scheduler - Run On Demand Item Job', 'Cancel Item Job Instance' and 'List Item Job Instances'; Power BI 'Datasets - Refresh Dataset In Group', 'Get Refresh History In Group' and 'Cancel Refresh In Group'. No tenant answered these: the live test path (#76) checks them on the maintainer's tenant. Placeholder ids only.",
+  "refresh_accepted": {
+    "status": 202,
+    "headers": {
+      "x-ms-request-id": "aaaa0001-0000-0000-0000-000000000000",
+      "Location": "https://api.powerbi.com/v1.0/myorg/groups/{workspace}/datasets/{model}/refreshes/aaaa0001-0000-0000-0000-000000000000"
+    }
+  },
+  "refresh_accepted_pro": {
+    "status": 202,
+    "headers": {
+      "x-ms-request-id": "aaaa0002-0000-0000-0000-000000000000"
+    }
+  },
+  "refresh_cancelled": {
+    "status": 200,
+    "headers": {}
+  },
+  "job_accepted": {
+    "status": 202,
+    "headers": {
+      "Location": "https://api.fabric.microsoft.com/v1/workspaces/{workspace}/items/{item}/jobs/instances/bbbb0001-0000-0000-0000-000000000000",
+      "Retry-After": "60"
+    }
+  },
+  "job_cancel_accepted": {
+    "status": 202,
+    "headers": {
+      "Location": "https://api.fabric.microsoft.com/v1/workspaces/{workspace}/items/{item}/jobs/instances/bbbb0002-0000-0000-0000-000000000000",
+      "Retry-After": "60"
+    }
+  },
+  "refresh_row": {
+    "requestId": "{id}",
+    "refreshType": "ViaEnhancedApi",
+    "startTime": "2026-10-14T09:15:00.000Z",
+    "status": "Unknown"
+  },
+  "job_row": {
+    "id": "{id}",
+    "itemId": "{item}",
+    "jobType": "{job_type}",
+    "invokeType": "Manual",
+    "status": "InProgress",
+    "startTimeUtc": "2026-10-14T09:15:00.0000000",
+    "endTimeUtc": null,
+    "failureReason": null
+  },
+  "workspace_on_capacity": {
+    "id": "{workspace}",
+    "displayName": "dev",
+    "type": "Workspace",
+    "capacityId": "cccc0001-0000-0000-0000-000000000000"
+  },
+  "workspace_pro": {
+    "id": "{workspace}",
+    "displayName": "dev",
+    "type": "Workspace"
+  }
+}

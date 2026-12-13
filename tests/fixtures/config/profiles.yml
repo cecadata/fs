@@ -1,0 +1,34 @@
+# Fixture config. Sanitized: `.invalid` accounts, placeholder ids, no tenant
+# that exists, and no credential material of any kind.
+version: 1
+active: acme
+repo_map: {}
+profiles:
+  acme:
+    name: acme
+    tenant_id: 11111111-2222-3333-4444-555555555555
+    client_id: aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee
+    auth_flow: device-code
+    token_cache_name: 428102f8d4d0555a8380d71210d1095e
+    microsoft_account: operator@example.invalid
+    workspace_map:
+      dev: 00000000-0000-0000-0000-0000000000d0
+      prod: 00000000-0000-0000-0000-0000000000p0
+    param_profiles:
+      dev:
+        environment: dev
+      prod:
+        environment: prod
+    read_only: true
+    accent_color: '#249D87'
+  beta:
+    name: beta
+    tenant_id: 99999999-8888-7777-6666-555555555555
+    client_id: aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee
+    auth_flow: browser
+    token_cache_name: 84e048f7e1e461e69d7771093d1f2991
+    microsoft_account: other.operator@example.invalid
+    workspace_map: {}
+    param_profiles: {}
+    read_only: true
+    accent_color: '#117865'

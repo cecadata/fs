@@ -1,0 +1,29 @@
+{
+  "_comment": "A refresh history whose newest run is `Disabled` — the tenant's word for a schedule that is turned off. Recorded shape: `refreshType` is Scheduled and the tenant stamps `startTime` and `endTime` identically, so the arithmetic duration is zero for a run that never happened. This is a known state, not a degraded read: the board renders `○ schedule off`, the row stays healthy, and the zero never reaches the trend or the anomaly average. Sanitized: placeholder request ids, no tenant identifiers.",
+  "value": [
+    {
+      "requestId": "cccc0003-0000-0000-0000-000000000000",
+      "id": 303,
+      "refreshType": "Scheduled",
+      "startTime": "2026-08-28T02:00:00.000Z",
+      "endTime": "2026-08-28T02:00:00.000Z",
+      "status": "Disabled"
+    },
+    {
+      "requestId": "cccc0002-0000-0000-0000-000000000000",
+      "id": 302,
+      "refreshType": "Scheduled",
+      "startTime": "2026-08-27T02:00:00.000Z",
+      "endTime": "2026-08-27T02:05:00.000Z",
+      "status": "Completed"
+    },
+    {
+      "requestId": "cccc0001-0000-0000-0000-000000000000",
+      "id": 301,
+      "refreshType": "Scheduled",
+      "startTime": "2026-08-26T02:00:00.000Z",
+      "endTime": "2026-08-26T02:04:30.000Z",
+      "status": "Completed"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "_source": "from the documented shape of Items - List Items, not from a tenant. Fictional names and ids. The workspace of tests/fixtures/deploy_sample: the model and the notebook are there, the report and the pipeline are not, and a lakehouse the repo does not hold.",
+  "value": [
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-0000000000b1",
+      "displayName": "Sales",
+      "description": "",
+      "type": "SemanticModel",
+      "workspaceId": "00000000-0000-0000-0000-0000000000d0",
+      "logicalId": "aaaaaaaa-aaaa-aaaa-aaaa-0000000000c1"
+    },
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-0000000000b3",
+      "displayName": "Load Orders",
+      "description": "A fictional notebook.",
+      "type": "Notebook",
+      "workspaceId": "00000000-0000-0000-0000-0000000000d0",
+      "logicalId": null
+    },
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-0000000000b9",
+      "displayName": "Orders_LH",
+      "description": "",
+      "type": "Lakehouse",
+      "workspaceId": "00000000-0000-0000-0000-0000000000d0",
+      "logicalId": null
+    }
+  ]
+}

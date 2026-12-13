@@ -1,0 +1,54 @@
+{
+  "_source": "from the documented shape, not from a tenant",
+  "value": [
+    {
+      "id": "dddddddd-1111-2222-3333-444444444444",
+      "displayName": "Sales",
+      "description": "",
+      "type": "SemanticModel",
+      "workspaceId": "aaaaaaaa-1111-2222-3333-444444444444"
+    },
+    {
+      "id": "eeeeeeee-1111-2222-3333-444444444444",
+      "displayName": "Sales Overview",
+      "description": "",
+      "type": "Report",
+      "workspaceId": "aaaaaaaa-1111-2222-3333-444444444444"
+    },
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-000000000001",
+      "displayName": "Nightly Load",
+      "description": "",
+      "type": "Notebook",
+      "workspaceId": "aaaaaaaa-1111-2222-3333-444444444444"
+    },
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-000000000002",
+      "displayName": "Orders Ingest",
+      "description": "",
+      "type": "DataPipeline",
+      "workspaceId": "aaaaaaaa-1111-2222-3333-444444444444"
+    },
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-000000000003",
+      "displayName": "Vendors Clean",
+      "description": "",
+      "type": "Dataflow",
+      "workspaceId": "aaaaaaaa-1111-2222-3333-444444444444"
+    },
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-000000000004",
+      "displayName": "Forecast Train",
+      "description": "",
+      "type": "SparkJobDefinition",
+      "workspaceId": "aaaaaaaa-1111-2222-3333-444444444444"
+    },
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-000000000005",
+      "displayName": "Returns Copy",
+      "description": "",
+      "type": "CopyJob",
+      "workspaceId": "aaaaaaaa-1111-2222-3333-444444444444"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_comment": "Deliberately broken PBIP, for the lint and error paths. `Broken.Report` carries a truncated .platform (raw text, not an object), `Nameless.SemanticModel` carries a well-formed file with no displayName, and `Orphan.Report` carries no .platform at all. All three must be reported by name and skipped or inferred — never crash discovery.",
+  "folders": [
+    {
+      "folder": "Broken.Report",
+      "platform_raw": "{ \"metadata\": { \"type\": \"Report\", \"displayName\": \"Broken\"\n"
+    },
+    {
+      "folder": "Nameless.SemanticModel",
+      "platform": { "metadata": { "type": "SemanticModel" } }
+    },
+    {
+      "folder": "Orphan.Report"
+    }
+  ],
+  "files": {}
+}

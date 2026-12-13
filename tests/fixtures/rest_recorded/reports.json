@@ -1,0 +1,25 @@
+{
+  "value": [
+    {
+      "id": "eeeeeeee-1111-2222-3333-444444444444",
+      "name": "Sales Overview",
+      "datasetId": "dddddddd-1111-2222-3333-444444444444",
+      "reportType": "PowerBIReport",
+      "webUrl": "https://app.powerbi.com/groups/aaaaaaaa-1111-2222-3333-444444444444/reports/eeeeeeee-1111-2222-3333-444444444444"
+    },
+    {
+      "id": "eeeeeeee-2222-2222-3333-444444444444",
+      "name": "Sales Detail",
+      "datasetId": "dddddddd-1111-2222-3333-444444444444",
+      "reportType": "PowerBIReport",
+      "webUrl": "https://app.powerbi.com/groups/aaaaaaaa-1111-2222-3333-444444444444/reports/eeeeeeee-2222-2222-3333-444444444444"
+    },
+    {
+      "id": "cccccccc-1111-2222-3333-444444444444",
+      "name": "Sales Ledger",
+      "datasetId": "",
+      "reportType": "PaginatedReport",
+      "webUrl": "https://app.powerbi.com/groups/aaaaaaaa-1111-2222-3333-444444444444/rdlreports/cccccccc-1111-2222-3333-444444444444"
+    }
+  ]
+}

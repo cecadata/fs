@@ -1,0 +1,7 @@
+{
+  "days": ["Sunday"],
+  "times": ["03:00"],
+  "enabled": false,
+  "localTimeZoneId": "Eastern Standard Time",
+  "notifyOption": "NoNotification"
+}

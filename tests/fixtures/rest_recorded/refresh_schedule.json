@@ -1,0 +1,7 @@
+{
+  "days": ["Monday", "Wednesday"],
+  "times": ["06:00", "18:30"],
+  "enabled": true,
+  "localTimeZoneId": "Eastern Standard Time",
+  "notifyOption": "MailOnFailure"
+}

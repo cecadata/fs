@@ -1,0 +1,17 @@
+# FabricSensei
+
+> fs is a command line for Microsoft Fabric and Power BI across many client tenants. A person uses the screens. An agent runs the same commands with --json and never holds a token.
+
+Start with the agent contract. It holds the setup steps, the daily loop, the rules, the exit codes and an index of every command. After install, `fs --agent-info` prints the full contract.
+
+## Docs
+
+- [Agent contract](https://fabricsensei.com/agents.md): setup, daily loop, rules, exit codes, command index
+- [Full agent contract](https://fabricsensei.com/agents-full.md): every command with an example and the --json shapes
+- [Quickstart](https://fabricsensei.com/docs/quickstart): install, connect a client, run a first Blip
+- [Command reference](https://fabricsensei.com/docs/commands): every command and option, generated from the code
+
+## Optional
+
+- [The CLI page](https://fabricsensei.com/cli): what fs is, with screenshots of a fictional fleet
+- [Docs home](https://fabricsensei.com/docs): where to start

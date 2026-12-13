@@ -1,0 +1,53 @@
+{
+  "_comment": "A refresh history whose newest successful run is far longer than the five successes before it — the duration-anomaly case. Newest first, as the endpoint answers. Sanitized: placeholder request ids, no tenant identifiers.",
+  "value": [
+    {
+      "requestId": "aaaa0006-0000-0000-0000-000000000000",
+      "id": 106,
+      "refreshType": "Scheduled",
+      "startTime": "2026-08-28T02:00:00.000Z",
+      "endTime": "2026-08-28T02:15:00.000Z",
+      "status": "Completed"
+    },
+    {
+      "requestId": "aaaa0005-0000-0000-0000-000000000000",
+      "id": 105,
+      "refreshType": "Scheduled",
+      "startTime": "2026-08-27T02:00:00.000Z",
+      "endTime": "2026-08-27T02:05:00.000Z",
+      "status": "Completed"
+    },
+    {
+      "requestId": "aaaa0004-0000-0000-0000-000000000000",
+      "id": 104,
+      "refreshType": "Scheduled",
+      "startTime": "2026-08-26T02:00:00.000Z",
+      "endTime": "2026-08-26T02:05:20.000Z",
+      "status": "Completed"
+    },
+    {
+      "requestId": "aaaa0003-0000-0000-0000-000000000000",
+      "id": 103,
+      "refreshType": "Scheduled",
+      "startTime": "2026-08-25T02:00:00.000Z",
+      "endTime": "2026-08-25T02:04:40.000Z",
+      "status": "Completed"
+    },
+    {
+      "requestId": "aaaa0002-0000-0000-0000-000000000000",
+      "id": 102,
+      "refreshType": "Scheduled",
+      "startTime": "2026-08-24T02:00:00.000Z",
+      "endTime": "2026-08-24T02:05:00.000Z",
+      "status": "Completed"
+    },
+    {
+      "requestId": "aaaa0001-0000-0000-0000-000000000000",
+      "id": 101,
+      "refreshType": "OnDemand",
+      "startTime": "2026-08-23T02:00:00.000Z",
+      "endTime": "2026-08-23T02:05:00.000Z",
+      "status": "Completed"
+    }
+  ]
+}

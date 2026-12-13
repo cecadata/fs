@@ -1,0 +1,49 @@
+{
+  "_source": "from the documented shape, not from a tenant",
+  "value": [
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa0104",
+      "itemId": "aaaaaaaa-aaaa-aaaa-aaaa-000000000001",
+      "jobType": "RunNotebook",
+      "invokeType": "Scheduled",
+      "status": "Completed",
+      "failureReason": null,
+      "rootActivityId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa1104",
+      "startTimeUtc": "2026-08-28T06:00:00",
+      "endTimeUtc": "2026-08-28T06:04:00"
+    },
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa0103",
+      "itemId": "aaaaaaaa-aaaa-aaaa-aaaa-000000000001",
+      "jobType": "RunNotebook",
+      "invokeType": "Scheduled",
+      "status": "Completed",
+      "failureReason": null,
+      "rootActivityId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa1103",
+      "startTimeUtc": "2026-08-27T06:00:00",
+      "endTimeUtc": "2026-08-27T06:03:00"
+    },
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa0102",
+      "itemId": "aaaaaaaa-aaaa-aaaa-aaaa-000000000001",
+      "jobType": "RunNotebook",
+      "invokeType": "Manual",
+      "status": "Completed",
+      "failureReason": null,
+      "rootActivityId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa1102",
+      "startTimeUtc": "2026-08-26T09:30:00",
+      "endTimeUtc": "2026-08-26T09:32:00"
+    },
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa0101",
+      "itemId": "aaaaaaaa-aaaa-aaaa-aaaa-000000000001",
+      "jobType": "RunNotebook",
+      "invokeType": "Scheduled",
+      "status": "Completed",
+      "failureReason": null,
+      "rootActivityId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa1101",
+      "startTimeUtc": "2026-08-25T06:00:00",
+      "endTimeUtc": "2026-08-25T06:03:00"
+    }
+  ]
+}

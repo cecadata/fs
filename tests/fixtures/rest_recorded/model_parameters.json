@@ -1,0 +1,49 @@
+{
+  "_comment": "DOCUMENTED SHAPE, NOT RECORDED. The answer of Power BI 'Datasets - Get Parameters In Group' (#150), in the shape of its Microsoft Learn reference page: one row per parameter with name, type, isRequired, currentValue and suggestedValues. No tenant answered this. Fictional names and values only.",
+  "@odata.context": "https://api.powerbi.com/v1.0/myorg/$metadata#parameters",
+  "value": [
+    {
+      "name": "ServerName",
+      "type": "Text",
+      "isRequired": true,
+      "currentValue": "sql-dev.example.invalid",
+      "suggestedValues": ["sql-dev.example.invalid", "sql-prod.example.invalid"]
+    },
+    {
+      "name": "DatabaseName",
+      "type": "Text",
+      "isRequired": true,
+      "currentValue": "SalesDev"
+    },
+    {
+      "name": "FromDate",
+      "type": "DateTime",
+      "isRequired": true,
+      "currentValue": "2/8/2002 12:00:00 AM"
+    },
+    {
+      "name": "FilterBlanks",
+      "type": "Logical",
+      "isRequired": true,
+      "currentValue": "TRUE"
+    },
+    {
+      "name": "MaxId",
+      "type": "Number",
+      "isRequired": true,
+      "currentValue": "77"
+    },
+    {
+      "name": "Note",
+      "type": "Text",
+      "isRequired": false,
+      "currentValue": ""
+    },
+    {
+      "name": "AnyParam",
+      "type": "Any",
+      "isRequired": true,
+      "currentValue": "uu63"
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+# The verification contract (ADR 0001 §12).
+#
+# Offline by construction: the tests read committed fixtures, the keychain is
+# an in-memory fake, and `pytest -m live` is deselected by `pyproject.toml`.
+# No secret and no tenant is needed, so none is configured.
+#
+# When it runs. A public repo pays no runner minutes. A private repo pays, and
+# a macOS minute bills as ten.
+# - In a public repo: every pull request and every push to `main` run the
+#   full matrix, three operating systems and two Pythons.
+# - In a private repo: a pull request or a push starts no job. A person starts
+#   a run by hand (Actions, ci, Run workflow). With `full` off (the default)
+#   the run is one Linux leg on Python 3.12 and the wheel. With `full` on the
+#   run is the full matrix and the wheel on each OS.
+# Before a release, an agent runs the checklist of `RELEASING.md`.
+name: ci
+
+on:
+  pull_request:
+  # A cache saved on one pull request is not restored by another. In a public
+  # repo, the run on `main` seeds the cache every pull request can read.
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "The full matrix: three operating systems, two Pythons"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A newer run of the same event on the same ref cancels the older one. The
+# event and `full` are part of the group, so a push never cancels a run
+# started by hand, and a short run never cancels a full one.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ inputs.full }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Every step runs on every leg. One red leg does not cancel the others, so
+  # a run shows each failing leg. In a private repo only a run started by
+  # hand passes the `if`, and with `full` off its matrix is one Linux leg.
+  verify:
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON((!github.event.repository.private || inputs.full) && '["ubuntu-latest", "macos-latest", "windows-latest"]' || '["ubuntu-latest"]') }}
+        python: ${{ fromJSON((!github.event.repository.private || inputs.full) && '["3.12", "3.13"]' || '["3.12"]') }}
+    runs-on: ${{ matrix.os }}
+    # Windows pytest alone takes about 20 minutes, so its legs get 40: a
+    # cancel there would skip the wheel and `fs --help` smoke on Windows.
+    timeout-minutes: ${{ matrix.os == 'windows-latest' && 40 || 20 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          python-version: ${{ matrix.python }}
+          cache-dependency-glob: uv.lock
+
+      # `--locked` fails when `uv.lock` is stale, so the release build, which
+      # installs from the lock, never meets a lock that a PR forgot to update.
+      - name: Install
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check
+
+      # No internal name in any file of the repo (#88). The regex and the
+      # allow-list live in the script; `tests/test_leak_scan.py` holds them.
+      # Both are private: the public mirror (#55) ships neither. The step runs
+      # in every repo but the public one, so a missing scanner fails CI here.
+      - name: Leak scan
+        if: github.repository != 'cecadata/fs'
+        run: uv run python scripts/leak_scan.py
+
+      # Includes the fixture e2e leg (`tests/test_fixture_e2e.py`).
+      # typer forces terminal styling when `GITHUB_ACTIONS` is set, which puts
+      # ANSI codes into the help text that the tests read as plain text.
+      - name: Test
+        env:
+          _TYPER_FORCE_DISABLE_TERMINAL: "1"
+        run: uv run pytest
+
+      - name: Smoke
+        run: uv run fs --help
+
+  # The install path of the quickstart (#88): build the wheel, install it with
+  # pipx on a clean runner, and run it from there. The run is outside the
+  # checkout, with an empty config folder, so nothing of the checkout is on
+  # the path of the installed `fs`. Only the package index is reached.
+  # The wheel is built once, here, and the same file goes to every OS below.
+  wheel:
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          python-version: "3.12"
+          cache-dependency-glob: pyproject.toml
+
+      - name: Build
+        run: uv build
+
+      - name: Wheel and sdist contents
+        env:
+          FS_DIST_DIR: dist
+        run: uv run --locked pytest -q tests/test_wheel_contents.py
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheel
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 1
+
+  # The installed wheel on each OS, with the full matrix only.
+  package:
+    needs: wheel
+    if: ${{ !github.event.repository.private || inputs.full }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      # The checkout gives the AGENTS.md the installed `fs` is compared with.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          python-version: "3.12"
+          cache-dependency-glob: pyproject.toml
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: wheel
+          path: dist/
+
+      - name: Install the wheel with pipx
+        shell: bash
+        env:
+          PIPX_HOME: ${{ runner.temp }}/pipx
+          PIPX_BIN_DIR: ${{ runner.temp }}/pipx/bin
+        run: uvx pipx install dist/*.whl
+
+      # `fs --agent-info` must print the AGENTS.md of this commit, and
+      # `fs --json --agent-info` the pinned schemas: both ship in the wheel.
+      # The compare is byte for byte on every OS: the print writes UTF-8
+      # bytes, and `.gitattributes` checks the file out with LF.
+      - name: Run the installed fs
+        shell: bash
+        working-directory: ${{ runner.temp }}
+        env:
+          FS_CONFIG_DIR: ${{ runner.temp }}/fs-config
+        run: |
+          "$RUNNER_TEMP/pipx/bin/fs" --json version
+          "$RUNNER_TEMP/pipx/bin/fabric-sensei" --json version
+          "$RUNNER_TEMP/pipx/bin/fs" --agent-info > agents.md
+          cmp agents.md "$GITHUB_WORKSPACE/AGENTS.md"
+          "$RUNNER_TEMP/pipx/bin/fs" --json --agent-info > agent-info.json
+          jq -e '.commands[] | select(.command == "fs version") | .output.answer' agent-info.json
+          "$RUNNER_TEMP/pipx/bin/fs" --help
+          # These reads write nothing: no config folder was made.
+          test ! -e "$FS_CONFIG_DIR"

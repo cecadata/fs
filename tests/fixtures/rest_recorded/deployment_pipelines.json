@@ -1,0 +1,10 @@
+{
+  "_source": "from the documented shape, not from a tenant",
+  "value": [
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-0000000000b1",
+      "displayName": "Release",
+      "description": "A fictional pipeline."
+    }
+  ]
+}

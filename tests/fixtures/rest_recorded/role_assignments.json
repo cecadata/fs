@@ -1,0 +1,45 @@
+{
+  "_comment": "DOCUMENTED SHAPE, NOT RECORDED. The answer of Fabric 'Workspaces - List Workspace Role Assignments' (#156), in the shape of its Microsoft Learn reference page. Fictional names, acme.example addresses and all-a ids only.",
+  "value": [
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-00000000a001",
+      "principal": {
+        "displayName": "Ana Admin",
+        "id": "aaaaaaaa-aaaa-aaaa-aaaa-00000000a001",
+        "type": "User",
+        "userDetails": {"userPrincipalName": "ana@acme.example"}
+      },
+      "role": "Admin"
+    },
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-00000000a002",
+      "principal": {
+        "displayName": "Data Team",
+        "id": "aaaaaaaa-aaaa-aaaa-aaaa-00000000a002",
+        "type": "Group",
+        "groupDetails": {"groupType": "SecurityGroup"}
+      },
+      "role": "Member"
+    },
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-00000000a003",
+      "principal": {
+        "displayName": "Nightly Loader",
+        "id": "aaaaaaaa-aaaa-aaaa-aaaa-00000000a003",
+        "type": "ServicePrincipal",
+        "servicePrincipalDetails": {"aadAppId": "aaaaaaaa-aaaa-aaaa-aaaa-00000000b003"}
+      },
+      "role": "Contributor"
+    },
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-00000000a004",
+      "principal": {
+        "displayName": "Ben Viewer",
+        "id": "aaaaaaaa-aaaa-aaaa-aaaa-00000000a004",
+        "type": "User",
+        "userDetails": {"userPrincipalName": "ben@acme.example"}
+      },
+      "role": "Viewer"
+    }
+  ]
+}

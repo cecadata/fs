@@ -1,0 +1,42 @@
+{
+  "_source": "written by hand: the exit-2 envelope of every command (#183, #104). A command's own exit-2 keys are in its pin, under error.",
+  "answer": null,
+  "command": null,
+  "error": {
+    "additionalProperties": true,
+    "properties": {
+      "error": {
+        "type": [
+          "string"
+        ]
+      },
+      "schema_version": {
+        "type": [
+          "integer"
+        ]
+      },
+      "unanswered": {
+        "items": {
+          "type": [
+            "string"
+          ]
+        },
+        "type": [
+          "array"
+        ]
+      }
+    },
+    "required": [
+      "error",
+      "schema_version",
+      "unanswered"
+    ],
+    "type": [
+      "object"
+    ]
+  },
+  "exit_codes": [
+    2
+  ],
+  "format": "hand"
+}

@@ -1,0 +1,16 @@
+{
+  "_comment": "A fictional deploy repo where a prod value of parameter.yml was committed back (#81). Line 5 of the notebook holds it. Not a recording; fictional repeated-letter ids. Materialized per test by tests/conftest.py materialize_pbip.",
+  "folders": [
+    {
+      "folder": "Load Sales.Notebook",
+      "platform": {
+        "metadata": { "type": "Notebook", "displayName": "Load Sales" },
+        "config": { "version": "2.0", "logicalId": "00000000-0000-0000-0000-0000000000a3" }
+      }
+    }
+  ],
+  "files": {
+    "parameter.yml": "find_replace:\n  - find_value: \"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa\"\n    replace_value:\n      prod: \"bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb\"\n",
+    "Load Sales.Notebook/notebook-content.py": "# Fabric notebook source\n\n# META {\n# META   \"dependencies\": { \"lakehouse\": {\n# META       \"default_lakehouse_workspace_id\": \"bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb\"\n# META   } }\n# META }\n"
+  }
+}

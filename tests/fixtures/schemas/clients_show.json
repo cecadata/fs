@@ -1,0 +1,310 @@
+{
+  "answer": {
+    "anyOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "accent_color": {
+            "type": [
+              "string"
+            ]
+          },
+          "active": {
+            "type": [
+              "boolean"
+            ]
+          },
+          "auth_flow": {
+            "type": [
+              "string"
+            ]
+          },
+          "client_id": {
+            "type": [
+              "string"
+            ]
+          },
+          "credential_state": {
+            "type": [
+              "string"
+            ]
+          },
+          "deploy": {
+            "additionalProperties": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "object"
+            ]
+          },
+          "linked_repos": {
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "microsoft_account": {
+            "type": [
+              "string"
+            ]
+          },
+          "name": {
+            "type": [
+              "string"
+            ]
+          },
+          "param_profiles": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "environment": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "environment"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "object"
+            ]
+          },
+          "read_only": {
+            "type": [
+              "boolean"
+            ]
+          },
+          "renewable": {
+            "type": [
+              "boolean"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "signed_in": {
+            "type": [
+              "boolean"
+            ]
+          },
+          "stage": {
+            "additionalProperties": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "object"
+            ]
+          },
+          "tenant_id": {
+            "type": [
+              "string"
+            ]
+          },
+          "token_cache_name": {
+            "type": [
+              "string"
+            ]
+          },
+          "watch": {
+            "additionalProperties": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "object"
+            ]
+          },
+          "workspace_map": {
+            "additionalProperties": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "object"
+            ]
+          },
+          "writes": {
+            "additionalProperties": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "object"
+            ]
+          },
+          "writes_allowed_tenant": {
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "accent_color",
+          "active",
+          "auth_flow",
+          "client_id",
+          "credential_state",
+          "deploy",
+          "linked_repos",
+          "microsoft_account",
+          "name",
+          "param_profiles",
+          "read_only",
+          "renewable",
+          "schema_version",
+          "signed_in",
+          "stage",
+          "tenant_id",
+          "token_cache_name",
+          "watch",
+          "workspace_map",
+          "writes",
+          "writes_allowed_tenant"
+        ]
+      }
+    ],
+    "type": [
+      "object"
+    ]
+  },
+  "command": "fs clients show",
+  "error": {
+    "anyOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "command"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "config"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "usage"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      }
+    ],
+    "type": [
+      "object"
+    ]
+  },
+  "exit_codes": [
+    0,
+    2
+  ],
+  "format": 9
+}

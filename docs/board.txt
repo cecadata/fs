@@ -1,0 +1,60 @@
+The `fs` fleet board, rendered from the committed test fixtures.
+
+A dated text capture rather than an image: it diffs and it greps, but no test
+reads its bytes, so it can drift from the code until someone recaptures it.
+It is `fs blip --stale 1` (a state filter prints the board) on the fixture
+estate of `tests/test_cli_status.py`, on a terminal 200 columns wide, with
+`NO_COLOR` set. It was captured in-process under pytest on that estate by a
+one-off test that is not in this repository, with each workspace served its
+own refresh recording (below). No script in this repository makes it again.
+`tests/test_cli_status.py` asserts each refresh state and the column heads
+below except WORKSPACE; `uv run pytest tests/test_cli_status.py` runs it.
+
+Sources, all of them files in this repository:
+
+  profiles      tests/fixtures/config/profiles.yml
+  items/owners  tests/fixtures/rest_recorded/{items,datasets}.json
+  dev refresh   tests/fixtures/rest_recorded/refresh_history.json (newest
+                success trimmed off, so the newest run failed)
+  prod refresh  tests/fixtures/rest_recorded/refresh_history_anomaly.json
+  journal       tests/fixtures/journal/events.json (anchored: its newest row
+                is one day old)
+
+Captured 2026-11-30. The refresh recordings carry fixed dates, so the ages of
+LAST RUN grow by a day each day; the journal ages do not.
+
+$ fs blip --stale 1
+
+fs · blip  ·  acme  ·  tenant 11111111…5555  ·  operator@example.invalid  ·  read-only  ·  active
+fleet
+
+     CLIENT   WORKSPACE    ITEM         TYPE    LAST RUN       DURATION                    DRIFT       OWNER          LAST PUBLISH   LAST ACTIVITY
+ ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ✗   acme     dev          Sales        model   ✗ 95d ago      4m02s                       ⚠ unknown   ✓ operator     —              —
+ ⚠   acme     prod         Sales        model   ✓ 94d ago      15m00s ▁▁▁▁▁█ ⚠ 5m00s avg   ⚠ unknown   ✓ operator     4d ago         views 24h ago ⚠ inferred
+
+2 item(s) — 0 ✓ · 1 ✗ · 1 ⚠  ·  read live from the tenant.
+→ fs logs acme/Sales --failed
+⚠ beta: no linked workspace — add one with `fs clients link <workspace>`.
+
+
+What each part of that is saying
+--------------------------------
+
+  ✗ dev/Sales        the last refresh failed. It is the worst row, so it sorts
+                     first, and it sets the exit code to 1.
+  ⚠ prod/Sales       the last refresh succeeded in 15m00s against a trailing
+                     five-run average of 5m00s — over twice the baseline, so it
+                     is flagged. The sparkline is those five runs plus this one.
+  TYPE               one plain word: a row is a model or a run item.
+  ⚠ unknown (DRIFT)  the recorded item rows carry no `modifiedDate`, so nothing
+                     can be said about drift. Unknown, not "in sync", and not a
+                     finding: an unknown never exits 1.
+  — (LAST PUBLISH)   the journal was read and holds no publish row for dev. A
+                     dash is "read it, nothing there"; `⚠ unknown` is "could not
+                     read it". They are different claims and render differently.
+  views 24h ago      the newest activity row for prod, reconstructed from tenant
+    ⚠ inferred       metadata rather than performed by `fs`, so it says so.
+  beta               a profile with no linked workspace contributes no row and
+                     one note on stderr. stdout stays a clean table.
+  → fs logs …        the bottom line is always the next command to run.

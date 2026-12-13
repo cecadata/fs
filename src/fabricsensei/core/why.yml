@@ -1,0 +1,159 @@
+# The "why it failed" corpus (issue #77). Data, not code: a new class is a new
+# entry here, and no Python changes with it. `core.why` reads this file.
+#
+# Each class:
+#   id       lowercase words joined by `_`, unique.
+#   title    a few plain words for a screen.
+#   codes    error codes, matched whole and without case. Optional. A code
+#            belongs to one class only.
+#   patterns regular expressions, searched in the strings of the payload
+#            without case. Optional, but a class needs a code or a pattern.
+#   kinds    the item kinds it applies to: model, notebook, pipeline,
+#            dataflow, spark job, copy job. Optional: no list means every kind.
+#   cause    one or two sentences: why the run failed.
+#   fix      one or two sentences: what a person does about it.
+#   command  the `fs` command to run next. `{scope}` is the `client/item` of
+#            the failed run, so use a command that takes `client[/model]`:
+#            `fs blip {scope}` or `fs logs {scope}`. Never `fs radar`: it is a
+#            screen, and an agent does not run it.
+#
+# Order matters. The outermost code of the payload wins over every pattern.
+# Among patterns the first class that matches wins, so a narrow class goes
+# above a wide one.
+#
+# Contributing: add the class, add its fixture to
+# `tests/fixtures/why_errors.json`, and add a row for each new code and
+# pattern in `tests/test_why.py`. Remove every name, id, host and path from
+# the error text first.
+
+version: 1
+classes:
+  - id: in_progress_collision
+    title: refresh already running
+    codes: [RefreshInProgress, JobAlreadyRunning]
+    patterns:
+      - another refresh (request )?(is )?(already )?(in progress|executing|running)
+      - (job|refresh) is already (running|in progress)
+    cause: A run started while another run of the same item was still going. The service refuses the second one.
+    fix: Wait for the running one to end. Then start it again if the data is still stale.
+    command: fs blip {scope}
+
+  - id: capacity_paused
+    title: capacity paused
+    codes: [CapacityNotActive]
+    patterns:
+      - capacity (is )?(paused|not active|inactive|suspended)
+    cause: The Fabric capacity of the workspace is paused, so nothing on it can run.
+    fix: Ask the capacity admin to resume the capacity, or move the workspace to an active one. Then run it again.
+    command: fs blip {scope}
+
+  - id: capacity_throttled
+    title: capacity throttled
+    codes: [TooManyRequestsForCapacity, CapacityLimitExceeded]
+    patterns:
+      - \bthrottl(e|ed|es|ing)\b
+      - capacity (limit|usage) (was |has been )?exceeded
+      - too many requests for (the )?capacity
+    cause: The capacity is over its compute limit and the service delays or rejects new work until the load drops.
+    fix: Run it again outside the busy hours, spread the schedules out, or ask for a bigger capacity.
+    command: fs blip {scope}
+
+  - id: gateway_offline
+    title: gateway offline
+    codes: [DM_GWPipeline_Client_GatewayUnreachable, DMTS_GatewayUnreachable]
+    patterns:
+      - gateway (is )?(either )?(offline|unreachable|not reachable)
+      - (could not|unable to) (be )?(reach|connect to) the (on-premises data )?gateway
+    kinds: [model, dataflow, pipeline, copy job]
+    cause: The on-premises data gateway the source goes through did not answer. The machine is off, the gateway service stopped, or its network is down.
+    fix: Check that the gateway machine is on and the gateway service runs. Then run it again.
+    command: fs blip {scope}
+
+  - id: credential_not_set
+    title: credential not set
+    codes: [ModelRefreshDisabled_CredentialNotSpecified]
+    kinds: [model]
+    cause: A data source of the model has no credential set, so the service does not refresh the model.
+    fix: Set the credential in the model's settings in the Power BI service, under Data source credentials. Then refresh the model.
+    command: fs blip {scope}
+
+  - id: credential_expired
+    title: credentials expired
+    codes:
+      - DMTS_OAuthTokenRefreshFailedError
+      - DM_GWPipeline_Gateway_InvalidConnectionCredentials
+      - CredentialsExpired
+    patterns:
+      - credentials (provided )?(for|of) .{0,80}(are|is) (invalid|expired)
+      - credentials are (required|missing|invalid|expired)
+      - (oauth|access) token .{0,40}(expired|refresh failed)
+    kinds: [model, dataflow, pipeline, copy job]
+    cause: The stored credentials of a data source no longer work. A password changed, or an OAuth sign-in expired.
+    fix: Enter the data source credentials again in the item settings in the service. Then run it again.
+    command: fs blip {scope}
+
+  - id: dynamic_datasource
+    title: dynamic data source
+    patterns:
+      - dynamic data ?source
+      - unsupported function.{0,40}web\.contents
+    kinds: [model, dataflow]
+    cause: A query builds its source address at run time. The service cannot check such a source before the run, so it refuses to refresh it.
+    fix: Give Web.Contents a fixed base URL and move the variable part to its RelativePath or Query options.
+    command: fs blip {scope}
+
+  - id: column_not_found
+    title: source column missing
+    patterns:
+      - column '.{1,120}' of the table wasn't found
+      - column .{1,120} (was not|wasn't|cannot be|could not be) found
+    kinds: [model, dataflow]
+    cause: The source no longer has a column the model reads. Someone renamed or removed it at the source.
+    fix: Put the column back at the source, or change the query to the new column name and publish again.
+    command: fs logs {scope}
+
+  - id: out_of_memory
+    title: out of memory
+    codes: [ExceededMemoryLimit, OutOfMemory]
+    patterns:
+      - (not|wasn't|was not) enough memory
+      - resource governing
+      - memory (limit|usage) .{0,40}exceeded
+      - exceeds? the (maximum|max) (allowed )?memory
+    kinds: [model, dataflow, notebook, spark job]
+    cause: The run needed more memory than the capacity gives one operation.
+    fix: Reduce what one run loads with incremental refresh or fewer columns, or move the item to a bigger capacity.
+    command: fs blip {scope}
+
+  - id: notebook_code_error
+    title: notebook code failed
+    patterns:
+      - Py4JJavaError
+      - Traceback \(most recent call last\)
+      - AnalysisException
+      - notebook (execution|run) failed
+    kinds: [notebook, spark job]
+    cause: Code in a notebook cell raised an error and the run stopped there.
+    fix: Open the notebook run snapshot, find the failed cell, fix the code or its input data, and run it again.
+    command: fs blip {scope}
+
+  - id: pipeline_activity_failed
+    title: pipeline activity failed
+    patterns:
+      - operation on target .{1,120} failed
+      - activity .{1,120} failed
+    kinds: [pipeline]
+    cause: One activity of the pipeline failed and the pipeline stopped. The activity's own error says why.
+    fix: Open the pipeline run in the monitoring hub, read the failed activity's error, fix it, and run it again.
+    command: fs blip {scope}
+
+  - id: timeout
+    title: run timed out
+    codes: [Timeout, OperationTimedOut]
+    patterns:
+      - timed out
+      - timeout (expired|exceeded|period elapsed)
+      - exceeded the (maximum )?(time|timeout|duration)
+    cause: The run took longer than the service allows one run, so the service stopped it.
+    fix: Make the run shorter with incremental refresh, or split the work. Then run it again.
+    command: fs blip {scope}

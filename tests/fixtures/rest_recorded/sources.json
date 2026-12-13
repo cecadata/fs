@@ -1,0 +1,34 @@
+{
+  "_comment": "Where each run item fixture comes from (#141). `recorded`: a real payload of the maintainer's own tenant, every name, id, account, host and error text replaced by a fictional one. `documented`: built from the documented response shape. No loader reads this file; tests/test_fixtures_clean.py holds every run item fixture to one entry here, and the entry to the `_source` of the file.",
+  "read_on": "2026-10-15",
+  "fixtures": {
+    "items_run_items.json": {
+      "source": "documented",
+      "why": "the maintainer's tenant holds no run item: its two workspaces hold reports and semantic models only"
+    },
+    "job_instances_notebook.json": {
+      "source": "documented",
+      "why": "the maintainer's tenant holds no notebook"
+    },
+    "job_instances_pipeline.json": {
+      "source": "documented",
+      "why": "the maintainer's tenant holds no pipeline"
+    },
+    "job_instances_dataflow.json": {
+      "source": "documented",
+      "why": "the maintainer's tenant holds no Dataflow Gen2"
+    },
+    "job_instances_spark_job.json": {
+      "source": "documented",
+      "why": "the maintainer's tenant holds no Spark job definition"
+    },
+    "job_instances_copy_job.json": {
+      "source": "documented",
+      "why": "the maintainer's tenant holds no copy job"
+    },
+    "job_schedules.json": {
+      "source": "documented",
+      "why": "the maintainer's tenant holds no run item, so no run item schedule"
+    }
+  }
+}

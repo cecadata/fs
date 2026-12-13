@@ -1,0 +1,395 @@
+{
+  "answer": {
+    "anyOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "checks": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "fix": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "fail"
+                      ],
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "fix",
+                    "name",
+                    "status"
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "fix": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "pass"
+                      ],
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "fix",
+                    "name",
+                    "status"
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "fix": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "warn"
+                      ],
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "fix",
+                    "name",
+                    "status"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "config_dir": {
+            "type": [
+              "string"
+            ]
+          },
+          "findings": {
+            "type": [
+              "integer"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          }
+        },
+        "required": [
+          "checks",
+          "config_dir",
+          "findings",
+          "schema_version"
+        ]
+      }
+    ],
+    "type": [
+      "object"
+    ]
+  },
+  "command": "fs selftest",
+  "error": {
+    "anyOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "checks": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "fix": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "fail"
+                      ],
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "fix",
+                    "name",
+                    "status"
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "fix": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "pass"
+                      ],
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "fix",
+                    "name",
+                    "status"
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "fix": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "name": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "warn"
+                      ],
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "fix",
+                    "name",
+                    "status"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "config_dir": {
+            "type": [
+              "string"
+            ]
+          },
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "findings": {
+            "type": [
+              "integer"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "check"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "checks",
+          "config_dir",
+          "error",
+          "findings",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "profile"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "usage"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      }
+    ],
+    "type": [
+      "object"
+    ]
+  },
+  "exit_codes": [
+    0,
+    1,
+    2
+  ],
+  "format": 9
+}

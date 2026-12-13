@@ -1,0 +1,18 @@
+{
+  "value": [
+    {
+      "id": "dddddddd-1111-2222-3333-444444444444",
+      "displayName": "Sales",
+      "description": "",
+      "type": "SemanticModel",
+      "workspaceId": "aaaaaaaa-1111-2222-3333-444444444444"
+    },
+    {
+      "id": "eeeeeeee-1111-2222-3333-444444444444",
+      "displayName": "Sales Overview",
+      "description": "",
+      "type": "Report",
+      "workspaceId": "aaaaaaaa-1111-2222-3333-444444444444"
+    }
+  ]
+}

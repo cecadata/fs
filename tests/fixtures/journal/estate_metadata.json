@@ -1,0 +1,46 @@
+{
+  "_comment": "What a metadata sweep reads back per workspace, and the usage aggregates that go with it. Feeds the fixture sweeper; the live REST implementation arrives with the read layer. Sanitized: placeholder ids, .invalid accounts, aggregate counts only — never per-user events.",
+  "schema": 1,
+  "workspaces": {
+    "00000000-0000-0000-0000-0000000000p0": {
+      "items": [
+        {
+          "item_id": "dddddddd-1111-2222-3333-444444444444",
+          "name": "Sales",
+          "modified_utc": "2026-08-28T14:22:00Z",
+          "modified_by": "someone.else@example.invalid",
+          "action": "publish"
+        },
+        {
+          "item_id": "item-orphan",
+          "name": "Never Published",
+          "modified_utc": null,
+          "modified_by": null,
+          "action": "publish"
+        }
+      ],
+      "usage": [
+        {
+          "item_id": "dddddddd-1111-2222-3333-444444444444",
+          "name": "Sales",
+          "count": 34,
+          "window": "7d"
+        }
+      ]
+    },
+    "00000000-0000-0000-0000-0000000000d0": {
+      "items": [
+        {
+          "item_id": "item-finance",
+          "name": "Finance",
+          "modified_utc": "2026-08-27T08:05:00Z",
+          "modified_by": "someone.else@example.invalid",
+          "action": "permission"
+        }
+      ],
+      "usage": [
+        {"item_id": "item-finance", "name": "Finance", "count": 3, "window": "7d"}
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "_source": "from the documented shape, not from a tenant",
+  "value": [
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-0000000000e0",
+      "order": 0,
+      "displayName": "Development",
+      "description": "A fictional stage.",
+      "workspaceId": "aaaaaaaa-aaaa-aaaa-aaaa-0000000000c1",
+      "workspaceName": "Sales Sandbox",
+      "isPublic": false
+    },
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-0000000000e1",
+      "order": 1,
+      "displayName": "Test",
+      "description": "A fictional stage.",
+      "workspaceId": "00000000-0000-0000-0000-0000000000d0",
+      "workspaceName": "Sales Dev",
+      "isPublic": false
+    },
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-0000000000e2",
+      "order": 2,
+      "displayName": "Production",
+      "description": "A fictional stage.",
+      "workspaceId": "00000000-0000-0000-0000-0000000000p0",
+      "workspaceName": "Sales",
+      "isPublic": true
+    }
+  ]
+}

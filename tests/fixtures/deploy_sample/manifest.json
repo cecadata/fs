@@ -1,0 +1,83 @@
+{
+  "_comment": "A small fictional repo for `fs deploy --plan` (#79): a PBIP model (TMDL) and its report (PBIR), a notebook and a pipeline. Described, not checked in as a tree: tests/test_deploy.py materializes it per test. A value that is an object is written as JSON. `variants` replace files for the preflight cases; `links` are symlinks a case makes. Every name, host and id is fictional; the shapes follow the Fabric item definition docs on learn.microsoft.com.",
+  "files": {
+    "Sales.pbip": "{\n  \"version\": \"1.0\",\n  \"artifacts\": [{ \"report\": { \"path\": \"Sales Overview.Report\" } }]\n}\n",
+    "Sales.SemanticModel/.platform": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+      "metadata": { "type": "SemanticModel", "displayName": "Sales" },
+      "config": { "version": "2.0", "logicalId": "aaaaaaaa-aaaa-aaaa-aaaa-0000000000c1" }
+    },
+    "Sales.SemanticModel/definition.pbism": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/semanticModel/definitionProperties/1.0.0/schema.json",
+      "version": "5.0",
+      "settings": {}
+    },
+    "Sales.SemanticModel/definition/database.tmdl": "database\n\tcompatibilityLevel: 1604\n",
+    "Sales.SemanticModel/definition/model.tmdl": "model Model\n\tculture: en-US\n\tdefaultPowerBIDataSourceVersion: powerBI_V3\n\nref table Orders\n",
+    "Sales.SemanticModel/definition/tables/Orders.tmdl": "table Orders\n\n\tmeasure 'Order Count' = COUNTROWS(Orders)\n\n\tcolumn OrderId\n\t\tdataType: int64\n\t\tsummarizeBy: none\n\t\tsourceColumn: OrderId\n\n\tpartition Orders = m\n\t\tmode: import\n\t\tsource =\n\t\t\t\tlet\n\t\t\t\t    Source = Sql.Database(\"sql.dev.example.invalid\", \"SalesDev\", [CommandTimeout = #duration(0, 0, 10, 0)]),\n\t\t\t\t    Orders = Source{[Schema = \"dbo\", Item = \"Orders\"]}[Data]\n\t\t\t\tin\n\t\t\t\t    Orders\n",
+    "Sales.SemanticModel/.pbi/localSettings.json": "{\"version\": \"1.0\"}\n",
+    "Sales Overview.Report/.platform": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+      "metadata": { "type": "Report", "displayName": "Sales Overview" },
+      "config": { "version": "2.0", "logicalId": "aaaaaaaa-aaaa-aaaa-aaaa-0000000000c2" }
+    },
+    "Sales Overview.Report/definition.pbir": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
+      "version": "4.0",
+      "datasetReference": { "byPath": { "path": "../Sales.SemanticModel" } }
+    },
+    "Sales Overview.Report/definition/version.json": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/versionMetadata/1.0.0/schema.json",
+      "version": "2.0.0"
+    },
+    "Sales Overview.Report/definition/report.json": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.1.0/schema.json",
+      "themeCollection": {}
+    },
+    "Sales Overview.Report/.pbi/localSettings.json": "{\"version\": \"1.0\"}\n",
+    "Load Orders.Notebook/.platform": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+      "metadata": { "type": "Notebook", "displayName": "Load Orders", "description": "A fictional notebook." },
+      "config": { "version": "2.0", "logicalId": "aaaaaaaa-aaaa-aaaa-aaaa-0000000000c3" }
+    },
+    "Load Orders.Notebook/notebook-content.py": "# Fabric notebook source\n\n# CELL ********************\n\nprint(\"load orders\")\n",
+    "Nightly.DataPipeline/.platform": {
+      "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+      "metadata": { "type": "DataPipeline", "displayName": "Nightly" },
+      "config": { "version": "2.0", "logicalId": "aaaaaaaa-aaaa-aaaa-aaaa-0000000000c4" }
+    },
+    "Nightly.DataPipeline/pipeline-content.json": {
+      "properties": {
+        "activities": [
+          {
+            "name": "Run Load Orders",
+            "type": "TridentNotebook",
+            "typeProperties": { "notebookId": "aaaaaaaa-aaaa-aaaa-aaaa-0000000000c3" }
+          }
+        ]
+      }
+    }
+  },
+  "variants": {
+    "dynamic_datasource": {
+      "Sales.SemanticModel/definition/expressions.tmdl": "expression Env = \"dev\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]\n\nexpression Server = \"sql.\" & Env & \".example.invalid\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]\n\nexpression Database = \"SalesDev\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]\n",
+      "Sales.SemanticModel/definition/tables/Orders.tmdl": "table Orders\n\n\tpartition Orders = m\n\t\tmode: import\n\t\tsource =\n\t\t\t\tlet\n\t\t\t\t    Source = Sql.Database(Server, Database),\n\t\t\t\t    Orders = Source{[Schema = \"dbo\", Item = \"Orders\"]}[Data]\n\t\t\t\tin\n\t\t\t\t    Orders\n"
+    },
+    "name_mismatch": {
+      "Sales.SemanticModel/.platform": {
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+        "metadata": { "type": "SemanticModel", "displayName": "Sales Model" },
+        "config": { "version": "2.0", "logicalId": "aaaaaaaa-aaaa-aaaa-aaaa-0000000000c1" }
+      }
+    },
+    "unbound_report": {
+      "Sales Overview.Report/definition.pbir": {
+        "version": "4.0",
+        "datasetReference": { "byPath": { "path": "../Gone.SemanticModel" } }
+      }
+    }
+  },
+  "links": {
+    "symlink": { "Sales.SemanticModel/definition/tables/Shared.tmdl": "../../../../outside/Shared.tmdl" }
+  }
+}

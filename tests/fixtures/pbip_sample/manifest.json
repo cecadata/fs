@@ -1,0 +1,30 @@
+{
+  "_comment": "A valid PBIP project, described rather than checked in as a tree. The tests materialize it into a temporary directory (see tests/conftest.py). Sanitized: placeholder logical ids, no tenant, no real estate names. Its two items match tests/fixtures/rest_recorded/items.json exactly, so the default audit reconciles clean.",
+  "folders": [
+    {
+      "folder": "Sales.SemanticModel",
+      "platform": {
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+        "metadata": { "type": "SemanticModel", "displayName": "Sales" },
+        "config": {
+          "version": "2.0",
+          "logicalId": "00000000-0000-0000-0000-0000000000a1"
+        }
+      }
+    },
+    {
+      "folder": "Sales Overview.Report",
+      "platform": {
+        "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+        "metadata": { "type": "Report", "displayName": "Sales Overview" },
+        "config": {
+          "version": "2.0",
+          "logicalId": "00000000-0000-0000-0000-0000000000a2"
+        }
+      }
+    }
+  ],
+  "files": {
+    "Sales.pbip": "{\n  \"version\": \"1.0\",\n  \"artifacts\": [{ \"report\": { \"path\": \"Sales Overview.Report\" } }]\n}\n"
+  }
+}

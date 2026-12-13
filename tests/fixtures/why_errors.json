@@ -1,0 +1,90 @@
+{
+  "_source": "from the documented shape, not from a tenant. Every text here is written for the test: fictional names, all-a ids, no real error text from any tenant.",
+  "_shape": "model rows hold `serviceExceptionJson` as the string the refresh history returns. run item rows hold the `failureReason` object of a job instance. `kind` is the item kind as a board writes it.",
+  "cases": [
+    {
+      "class": "in_progress_collision",
+      "kind": "model",
+      "error": "{\"errorCode\":\"InvalidRequest\",\"errorDescription\":\"Another refresh request is already executing for model Acme Sales.\"}"
+    },
+    {
+      "class": "capacity_paused",
+      "kind": "spark job",
+      "error": {
+        "requestId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa0001",
+        "errorCode": "CapacityNotActive",
+        "message": "The capacity of workspace Acme Lab cannot run jobs right now."
+      }
+    },
+    {
+      "class": "capacity_throttled",
+      "kind": "copy job",
+      "error": {
+        "requestId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa0002",
+        "errorCode": "TooManyRequestsForCapacity",
+        "message": "The job was rejected. Try again later."
+      }
+    },
+    {
+      "class": "gateway_offline",
+      "kind": "model",
+      "error": "{\"error\":{\"code\":\"DM_GWPipeline_Client_GatewayUnreachable\",\"pbi.error\":{\"details\":[{\"code\":\"DM_ErrorDetailNameCode_UnderlyingErrorMessage\",\"detail\":{\"type\":1,\"value\":\"The gateway is either offline or not reachable.\"}}]}}}"
+    },
+    {
+      "class": "credential_not_set",
+      "kind": "model",
+      "error": "{\"error\":{\"code\":\"ModelRefreshDisabled_CredentialNotSpecified\",\"pbi.error\":{\"code\":\"ModelRefreshDisabled_CredentialNotSpecified\",\"details\":[{\"code\":\"DM_ErrorDetailNameCode_UnderlyingErrorMessage\",\"detail\":{\"type\":1,\"value\":\"Credentials are required to connect to the SQL source.\"}}]}}}"
+    },
+    {
+      "class": "credential_expired",
+      "kind": "model",
+      "error": "{\"errorCode\":\"ModelRefresh_ShortMessage_ProcessingError\",\"errorDescription\":\"The credentials provided for the SQL source are invalid. Source: acme-sql.example.\"}"
+    },
+    {
+      "class": "dynamic_datasource",
+      "kind": "model",
+      "error": "{\"errorCode\":\"ModelRefresh_ShortMessage_ProcessingError\",\"errorDescription\":\"This model uses a dynamic data source, which the service cannot refresh.\"}"
+    },
+    {
+      "class": "column_not_found",
+      "kind": "model",
+      "error": "{\"errorCode\":\"ModelRefresh_ShortMessage_ProcessingError\",\"errorDescription\":\"The column 'Order Region' of the table wasn't found.\"}"
+    },
+    {
+      "class": "out_of_memory",
+      "kind": "model",
+      "error": "{\"errorCode\":\"ModelRefresh_ShortMessage_ProcessingError\",\"errorDescription\":\"Resource Governing: the operation was cancelled because there wasn't enough memory to finish it.\"}"
+    },
+    {
+      "class": "notebook_code_error",
+      "kind": "notebook",
+      "error": {
+        "requestId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa0003",
+        "errorCode": "JobInstanceStatusFailed",
+        "message": "Traceback (most recent call last): cell 4, KeyError: 'order_total'"
+      }
+    },
+    {
+      "class": "pipeline_activity_failed",
+      "kind": "pipeline",
+      "error": {
+        "requestId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa0004",
+        "errorCode": "JobInstanceStatusFailed",
+        "message": "Operation on target Copy Acme Orders failed: the sink table is locked."
+      }
+    },
+    {
+      "class": "timeout",
+      "kind": "model",
+      "error": "{\"errorCode\":\"ModelRefresh_ShortMessage_ProcessingError\",\"errorDescription\":\"The refresh exceeded the maximum time allowed for one run.\"}"
+    }
+  ],
+  "unknown": {
+    "kind": "dataflow",
+    "error": {
+      "requestId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa0005",
+      "errorCode": "SomethingNobodyHasSeen",
+      "message": "A fictional failure that no class knows."
+    }
+  }
+}

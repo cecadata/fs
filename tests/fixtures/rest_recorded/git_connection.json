@@ -1,0 +1,16 @@
+{
+  "_comment": "DOCUMENTED SHAPE, NOT RECORDED. The answer of Fabric 'Git - Get Connection' (#152), in the shape of its Microsoft Learn reference page. Fictional names and a placeholder hash only.",
+  "gitProviderDetails": {
+    "gitProviderType": "GitHub",
+    "ownerName": "acme-data",
+    "repositoryName": "fabric-estate",
+    "branchName": "main",
+    "directoryName": "/workspace"
+  },
+  "gitSyncDetails": {
+    "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+    "lastSyncTime": "2026-10-01T09:26:43.153"
+  },
+  "gitConnectionState": "ConnectedAndInitialized",
+  "gitConnectionType": "Full"
+}

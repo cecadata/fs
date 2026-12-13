@@ -1,0 +1,27 @@
+{
+  "_comment": "A refresh history whose newest run carries a status word this version does not map, and an older failed run the tenant returned with no start time. Both are cases the board must refuse to guess at: an unmapped status is `⚠ unknown`, never green, and an undated failure is reported rather than sorted out of sight. Sanitized: placeholder request ids, no tenant identifiers.",
+  "value": [
+    {
+      "requestId": "bbbb0003-0000-0000-0000-000000000000",
+      "id": 203,
+      "refreshType": "Scheduled",
+      "startTime": "2026-08-28T02:00:00.000Z",
+      "endTime": "2026-08-28T02:04:00.000Z",
+      "status": "PartiallyCompletedWithWarnings"
+    },
+    {
+      "requestId": "bbbb0002-0000-0000-0000-000000000000",
+      "id": 202,
+      "refreshType": "Scheduled",
+      "status": "Failed"
+    },
+    {
+      "requestId": "bbbb0001-0000-0000-0000-000000000000",
+      "id": 201,
+      "refreshType": "Scheduled",
+      "startTime": "2026-08-27T02:00:00.000Z",
+      "endTime": "2026-08-27T02:05:00.000Z",
+      "status": "Completed"
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "_source": "pinned from the --json runs of AGENTS.md on the fakes (tests/test_agent_info.py), then widened by hand where a value has more types than the commands of today show: choices, default, help, exit_codes and output of a command with no pin.",
+  "answer": {
+    "additionalProperties": false,
+    "properties": {
+      "commands": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "command": {
+              "type": [
+                "string"
+              ]
+            },
+            "exit_codes": {
+              "items": {
+                "type": [
+                  "integer"
+                ]
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "group": {
+              "type": [
+                "boolean"
+              ]
+            },
+            "help": {
+              "type": [
+                "string"
+              ]
+            },
+            "output": {
+              "type": [
+                "null",
+                "object"
+              ]
+            },
+            "params": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "choices": {
+                    "items": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "default": {
+                    "items": {
+                      "type": [
+                        "boolean",
+                        "integer",
+                        "number",
+                        "string"
+                      ]
+                    },
+                    "type": [
+                      "array",
+                      "boolean",
+                      "integer",
+                      "null",
+                      "number",
+                      "string"
+                    ]
+                  },
+                  "flags": {
+                    "items": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "type": [
+                      "array"
+                    ]
+                  },
+                  "help": {
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  },
+                  "kind": {
+                    "type": [
+                      "string"
+                    ]
+                  },
+                  "name": {
+                    "type": [
+                      "string"
+                    ]
+                  },
+                  "repeatable": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "required": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "type": {
+                    "type": [
+                      "string"
+                    ]
+                  }
+                },
+                "required": [
+                  "choices",
+                  "default",
+                  "flags",
+                  "help",
+                  "kind",
+                  "name",
+                  "repeatable",
+                  "required",
+                  "type"
+                ],
+                "type": [
+                  "object"
+                ]
+              },
+              "type": [
+                "array"
+              ]
+            },
+            "path": {
+              "items": {
+                "type": [
+                  "string"
+                ]
+              },
+              "type": [
+                "array"
+              ]
+            },
+            "section": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "subcommands": {
+              "items": {
+                "type": [
+                  "string"
+                ]
+              },
+              "type": [
+                "array"
+              ]
+            },
+            "summary": {
+              "type": [
+                "string"
+              ]
+            }
+          },
+          "required": [
+            "command",
+            "exit_codes",
+            "group",
+            "help",
+            "output",
+            "params",
+            "path",
+            "section",
+            "subcommands",
+            "summary"
+          ],
+          "type": [
+            "object"
+          ]
+        },
+        "type": [
+          "array"
+        ]
+      },
+      "doc": {
+        "type": [
+          "string"
+        ]
+      },
+      "envelope": {
+        "type": [
+          "object"
+        ]
+      },
+      "exit_codes": {
+        "additionalProperties": {
+          "type": [
+            "string"
+          ]
+        },
+        "type": [
+          "object"
+        ]
+      },
+      "options": {
+        "items": {
+          "additionalProperties": false,
+          "properties": {
+            "choices": {
+              "items": {
+                "type": [
+                  "string"
+                ]
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            },
+            "default": {
+              "items": {
+                "type": [
+                  "boolean",
+                  "integer",
+                  "number",
+                  "string"
+                ]
+              },
+              "type": [
+                "array",
+                "boolean",
+                "integer",
+                "null",
+                "number",
+                "string"
+              ]
+            },
+            "flags": {
+              "items": {
+                "type": [
+                  "string"
+                ]
+              },
+              "type": [
+                "array"
+              ]
+            },
+            "help": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "kind": {
+              "type": [
+                "string"
+              ]
+            },
+            "name": {
+              "type": [
+                "string"
+              ]
+            },
+            "repeatable": {
+              "type": [
+                "boolean"
+              ]
+            },
+            "required": {
+              "type": [
+                "boolean"
+              ]
+            },
+            "type": {
+              "type": [
+                "string"
+              ]
+            }
+          },
+          "required": [
+            "choices",
+            "default",
+            "flags",
+            "help",
+            "kind",
+            "name",
+            "repeatable",
+            "required",
+            "type"
+          ],
+          "type": [
+            "object"
+          ]
+        },
+        "type": [
+          "array"
+        ]
+      },
+      "schema_version": {
+        "type": [
+          "integer"
+        ]
+      },
+      "version": {
+        "type": [
+          "string"
+        ]
+      }
+    },
+    "required": [
+      "commands",
+      "doc",
+      "envelope",
+      "exit_codes",
+      "options",
+      "schema_version",
+      "version"
+    ],
+    "type": [
+      "object"
+    ]
+  },
+  "command": null,
+  "error": null,
+  "exit_codes": [
+    0
+  ],
+  "format": "hand"
+}

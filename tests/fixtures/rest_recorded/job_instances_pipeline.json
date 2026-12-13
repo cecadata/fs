@@ -1,0 +1,31 @@
+{
+  "_source": "from the documented shape, not from a tenant",
+  "value": [
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa0202",
+      "itemId": "aaaaaaaa-aaaa-aaaa-aaaa-000000000002",
+      "jobType": "Pipeline",
+      "invokeType": "Scheduled",
+      "status": "Failed",
+      "failureReason": {
+        "requestId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa2202",
+        "errorCode": "UserError",
+        "message": "The copy step could not reach its source table."
+      },
+      "rootActivityId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa1202",
+      "startTimeUtc": "2026-08-28T05:00:00",
+      "endTimeUtc": "2026-08-28T05:00:40"
+    },
+    {
+      "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa0201",
+      "itemId": "aaaaaaaa-aaaa-aaaa-aaaa-000000000002",
+      "jobType": "Pipeline",
+      "invokeType": "Scheduled",
+      "status": "Completed",
+      "failureReason": null,
+      "rootActivityId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaa1201",
+      "startTimeUtc": "2026-08-27T05:00:00",
+      "endTimeUtc": "2026-08-27T05:10:00"
+    }
+  ]
+}

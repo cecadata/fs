@@ -1,0 +1,91 @@
+{
+  "_comment": "Activity-log rows for the acme fixture profile. Sanitized: placeholder ids, .invalid accounts, no credential material. `fs` rows are exact; `external` rows are what a metadata sweep infers and render as inferred. The Sales rows carry the same item id as tests/fixtures/rest_recorded/items.json, because that is what a real journal holds — a row is keyed by where it happened, and the board joins on that id, never on the model name.",
+  "_timeline": "The dates below are a shape, not an instant: tests/conftest.py shifts the whole timeline at load so the newest row sits one day before now, keeping the spacing written here. `--changed` reads a window of days, so a fixture pinned to absolute dates ages out of it and turns green tests red on a calendar.",
+  "schema": 1,
+  "events": [
+    {
+      "when": "2026-08-24T09:15:00Z",
+      "profile": "acme",
+      "tenant_id": "11111111-2222-3333-4444-555555555555",
+      "workspace_id": "00000000-0000-0000-0000-0000000000p0",
+      "model": "Sales",
+      "item_id": "dddddddd-1111-2222-3333-444444444444",
+      "action": "publish",
+      "source": "fs",
+      "who": "operator@example.invalid",
+      "detail": {"commit": "a1b2c3d4e5f6", "env": "prod", "verify": "pass"}
+    },
+    {
+      "when": "2026-08-25T06:00:00Z",
+      "profile": "acme",
+      "tenant_id": "11111111-2222-3333-4444-555555555555",
+      "workspace_id": "00000000-0000-0000-0000-0000000000p0",
+      "model": "Sales",
+      "item_id": "dddddddd-1111-2222-3333-444444444444",
+      "action": "refresh",
+      "source": "fs",
+      "who": "operator@example.invalid",
+      "detail": {"duration_s": 724, "result": "ok", "trigger": "scheduled"}
+    },
+    {
+      "when": "2026-08-26T06:00:00Z",
+      "profile": "acme",
+      "tenant_id": "11111111-2222-3333-4444-555555555555",
+      "workspace_id": "00000000-0000-0000-0000-0000000000p0",
+      "model": "Sales",
+      "item_id": "dddddddd-1111-2222-3333-444444444444",
+      "action": "refresh",
+      "source": "fs",
+      "who": "operator@example.invalid",
+      "detail": {"duration_s": 61, "result": "failed", "trigger": "scheduled"}
+    },
+    {
+      "when": "2026-08-26T11:30:00Z",
+      "profile": "acme",
+      "tenant_id": "11111111-2222-3333-4444-555555555555",
+      "workspace_id": "00000000-0000-0000-0000-0000000000d0",
+      "model": "Finance",
+      "item_id": "item-finance",
+      "action": "publish",
+      "source": "external",
+      "who": "someone.else@example.invalid",
+      "detail": {"basis": "modifiedDate"}
+    },
+    {
+      "when": "2026-08-27T08:05:00Z",
+      "profile": "acme",
+      "tenant_id": "11111111-2222-3333-4444-555555555555",
+      "workspace_id": "00000000-0000-0000-0000-0000000000d0",
+      "model": "Finance",
+      "item_id": "item-finance",
+      "action": "permission",
+      "source": "external",
+      "who": "someone.else@example.invalid",
+      "detail": {"basis": "configuredBy"}
+    },
+    {
+      "when": "2026-08-27T09:00:00Z",
+      "profile": "acme",
+      "tenant_id": "11111111-2222-3333-4444-555555555555",
+      "workspace_id": "00000000-0000-0000-0000-0000000000p0",
+      "model": "Sales",
+      "item_id": "dddddddd-1111-2222-3333-444444444444",
+      "action": "schedule",
+      "source": "fs",
+      "who": "operator@example.invalid",
+      "detail": {"cadence": "daily 06:00 UTC", "changed": "time"}
+    },
+    {
+      "when": "2026-08-28T00:00:00Z",
+      "profile": "acme",
+      "tenant_id": "11111111-2222-3333-4444-555555555555",
+      "workspace_id": "00000000-0000-0000-0000-0000000000p0",
+      "model": "Sales",
+      "item_id": "dddddddd-1111-2222-3333-444444444444",
+      "action": "views",
+      "source": "external",
+      "who": null,
+      "detail": {"count": 34, "window": "7d"}
+    }
+  ]
+}

@@ -1,0 +1,4957 @@
+{
+  "answer": {
+    "anyOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "type": [
+              "integer"
+            ]
+          },
+          "counts": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "fail": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "ok": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "unknown": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "warn": {
+                    "type": [
+                      "integer"
+                    ]
+                  }
+                },
+                "required": [
+                  "fail",
+                  "ok",
+                  "unknown",
+                  "warn"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "anomaly": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "changed": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "changed_days": {
+                    "type": [
+                      "number"
+                    ]
+                  },
+                  "drift": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "failed": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "stale_days": {
+                    "type": [
+                      "null",
+                      "number"
+                    ]
+                  }
+                },
+                "required": [
+                  "anomaly",
+                  "changed",
+                  "changed_days",
+                  "drift",
+                  "failed",
+                  "stale_days"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "next_command": {
+            "type": [
+              "string"
+            ]
+          },
+          "next_reason": {
+            "type": [
+              "string"
+            ]
+          },
+          "notes": {
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "provenance": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "fetched_utc": {
+                    "type": [
+                      "string"
+                    ]
+                  },
+                  "from_cache": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "stale": {
+                    "type": [
+                      "boolean"
+                    ]
+                  }
+                },
+                "required": [
+                  "fetched_utc",
+                  "from_cache",
+                  "stale"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "rows": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "activity_status": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "changed": {
+                      "type": [
+                        "boolean"
+                      ]
+                    },
+                    "changed_window_days": {
+                      "type": [
+                        "integer"
+                      ]
+                    },
+                    "drift": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "expected_owner": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "findings": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "health": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "item_id": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "last_activity": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "action": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "detail": {
+                              "additionalProperties": {
+                                "type": [
+                                  "integer",
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "object"
+                              ]
+                            },
+                            "inferred": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "item_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "model": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "profile": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "source": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "tenant_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "when": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "who": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "workspace_id": {
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "action",
+                            "detail",
+                            "inferred",
+                            "item_id",
+                            "model",
+                            "profile",
+                            "source",
+                            "tenant_id",
+                            "when",
+                            "who",
+                            "workspace_id"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "null",
+                        "object"
+                      ]
+                    },
+                    "last_publish": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "action": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "detail": {
+                              "additionalProperties": {
+                                "type": [
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "object"
+                              ]
+                            },
+                            "inferred": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "item_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "model": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "profile": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "source": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "tenant_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "when": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "who": {
+                              "type": [
+                                "null",
+                                "string"
+                              ]
+                            },
+                            "workspace_id": {
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "action",
+                            "detail",
+                            "inferred",
+                            "item_id",
+                            "model",
+                            "profile",
+                            "source",
+                            "tenant_id",
+                            "when",
+                            "who",
+                            "workspace_id"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "null",
+                        "object"
+                      ]
+                    },
+                    "model": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "modified_utc": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "next_run_utc": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "notes": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "owner": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "owner_drift": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "profile": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "refresh": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "anomaly": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "answered": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "duration_seconds": {
+                              "type": [
+                                "null",
+                                "number"
+                              ]
+                            },
+                            "durations": {
+                              "items": {
+                                "type": [
+                                  "number"
+                                ]
+                              },
+                              "type": [
+                                "array"
+                              ]
+                            },
+                            "latest": {
+                              "anyOf": [
+                                {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "duration_seconds": {
+                                      "type": [
+                                        "null",
+                                        "number"
+                                      ]
+                                    },
+                                    "end_utc": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    },
+                                    "error": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "id": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "refresh_type": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "start_utc": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "state": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "status": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "duration_seconds",
+                                    "end_utc",
+                                    "error",
+                                    "id",
+                                    "refresh_type",
+                                    "start_utc",
+                                    "state",
+                                    "status"
+                                  ]
+                                }
+                              ],
+                              "type": [
+                                "null",
+                                "object"
+                              ]
+                            },
+                            "runs": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "state": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "states": {
+                              "items": {
+                                "type": [
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "array"
+                              ]
+                            },
+                            "status": {
+                              "enum": [
+                                "read"
+                              ],
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "trailing_average_seconds": {
+                              "type": [
+                                "null",
+                                "number"
+                              ]
+                            },
+                            "trailing_window": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "undated_failures": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "when_utc": {
+                              "type": [
+                                "null",
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "anomaly",
+                            "answered",
+                            "duration_seconds",
+                            "durations",
+                            "latest",
+                            "runs",
+                            "state",
+                            "states",
+                            "status",
+                            "trailing_average_seconds",
+                            "trailing_window",
+                            "undated_failures",
+                            "when_utc"
+                          ]
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "unavailable"
+                              ],
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "status"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "object"
+                      ]
+                    },
+                    "type": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "unknown": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "workspace": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "workspace_id": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "activity_status",
+                    "changed",
+                    "changed_window_days",
+                    "drift",
+                    "expected_owner",
+                    "findings",
+                    "health",
+                    "item_id",
+                    "last_activity",
+                    "last_publish",
+                    "model",
+                    "modified_utc",
+                    "next_run_utc",
+                    "notes",
+                    "owner",
+                    "owner_drift",
+                    "profile",
+                    "refresh",
+                    "type",
+                    "unknown",
+                    "workspace",
+                    "workspace_id"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "schema": {
+            "type": [
+              "integer"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "in_scope": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "model": {
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  },
+                  "profiles": {
+                    "type": [
+                      "integer"
+                    ]
+                  }
+                },
+                "required": [
+                  "in_scope",
+                  "model",
+                  "profiles"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "unanswered": {
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "unreadable": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "scope": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "scope"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "worst": {
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "count",
+          "counts",
+          "filters",
+          "next_command",
+          "next_reason",
+          "notes",
+          "provenance",
+          "rows",
+          "schema",
+          "schema_version",
+          "scope",
+          "unanswered",
+          "unreadable",
+          "worst"
+        ]
+      }
+    ],
+    "type": [
+      "object"
+    ]
+  },
+  "command": "fs blip",
+  "error": {
+    "anyOf": [
+      {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "type": [
+              "integer"
+            ]
+          },
+          "counts": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "fail": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "ok": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "unknown": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "warn": {
+                    "type": [
+                      "integer"
+                    ]
+                  }
+                },
+                "required": [
+                  "fail",
+                  "ok",
+                  "unknown",
+                  "warn"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "anomaly": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "changed": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "changed_days": {
+                    "type": [
+                      "number"
+                    ]
+                  },
+                  "drift": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "failed": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "stale_days": {
+                    "type": [
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "anomaly",
+                  "changed",
+                  "changed_days",
+                  "drift",
+                  "failed",
+                  "stale_days"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "next_command": {
+            "type": [
+              "string"
+            ]
+          },
+          "next_reason": {
+            "type": [
+              "string"
+            ]
+          },
+          "notes": {
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "provenance": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "fetched_utc": {
+                    "type": [
+                      "string"
+                    ]
+                  },
+                  "from_cache": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "stale": {
+                    "type": [
+                      "boolean"
+                    ]
+                  }
+                },
+                "required": [
+                  "fetched_utc",
+                  "from_cache",
+                  "stale"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "rows": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "activity_status": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "changed": {
+                      "type": [
+                        "boolean"
+                      ]
+                    },
+                    "changed_window_days": {
+                      "type": [
+                        "integer"
+                      ]
+                    },
+                    "drift": {
+                      "type": [
+                        "null"
+                      ]
+                    },
+                    "expected_owner": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "findings": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "health": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "item_id": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "last_activity": {
+                      "type": [
+                        "null"
+                      ]
+                    },
+                    "last_publish": {
+                      "type": [
+                        "null"
+                      ]
+                    },
+                    "model": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "modified_utc": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "next_run_utc": {
+                      "type": [
+                        "null"
+                      ]
+                    },
+                    "notes": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "owner": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "owner_drift": {
+                      "type": [
+                        "boolean"
+                      ]
+                    },
+                    "profile": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "refresh": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "anomaly": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "answered": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "duration_seconds": {
+                              "type": [
+                                "number"
+                              ]
+                            },
+                            "durations": {
+                              "items": {
+                                "type": [
+                                  "number"
+                                ]
+                              },
+                              "type": [
+                                "array"
+                              ]
+                            },
+                            "latest": {
+                              "anyOf": [
+                                {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "duration_seconds": {
+                                      "type": [
+                                        "number"
+                                      ]
+                                    },
+                                    "end_utc": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "error": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "id": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "refresh_type": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "start_utc": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "state": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "status": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "duration_seconds",
+                                    "end_utc",
+                                    "error",
+                                    "id",
+                                    "refresh_type",
+                                    "start_utc",
+                                    "state",
+                                    "status"
+                                  ]
+                                }
+                              ],
+                              "type": [
+                                "object"
+                              ]
+                            },
+                            "runs": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "state": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "states": {
+                              "items": {
+                                "type": [
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "array"
+                              ]
+                            },
+                            "status": {
+                              "enum": [
+                                "read"
+                              ],
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "trailing_average_seconds": {
+                              "type": [
+                                "number"
+                              ]
+                            },
+                            "trailing_window": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "undated_failures": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "when_utc": {
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "anomaly",
+                            "answered",
+                            "duration_seconds",
+                            "durations",
+                            "latest",
+                            "runs",
+                            "state",
+                            "states",
+                            "status",
+                            "trailing_average_seconds",
+                            "trailing_window",
+                            "undated_failures",
+                            "when_utc"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "object"
+                      ]
+                    },
+                    "type": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "unknown": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "workspace": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "workspace_id": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "activity_status",
+                    "changed",
+                    "changed_window_days",
+                    "drift",
+                    "expected_owner",
+                    "findings",
+                    "health",
+                    "item_id",
+                    "last_activity",
+                    "last_publish",
+                    "model",
+                    "modified_utc",
+                    "next_run_utc",
+                    "notes",
+                    "owner",
+                    "owner_drift",
+                    "profile",
+                    "refresh",
+                    "type",
+                    "unknown",
+                    "workspace",
+                    "workspace_id"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "schema": {
+            "type": [
+              "integer"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "in_scope": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "model": {
+                    "type": [
+                      "null"
+                    ]
+                  },
+                  "profiles": {
+                    "type": [
+                      "integer"
+                    ]
+                  }
+                },
+                "required": [
+                  "in_scope",
+                  "model",
+                  "profiles"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "drift"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "unreadable": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "scope": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "scope"
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "workspace": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "workspace"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "worst": {
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "count",
+          "counts",
+          "error",
+          "filters",
+          "next_command",
+          "next_reason",
+          "notes",
+          "provenance",
+          "rows",
+          "schema",
+          "schema_version",
+          "scope",
+          "unanswered",
+          "unreadable",
+          "worst"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "type": [
+              "integer"
+            ]
+          },
+          "counts": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "fail": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "ok": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "unknown": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "warn": {
+                    "type": [
+                      "integer"
+                    ]
+                  }
+                },
+                "required": [
+                  "fail",
+                  "ok",
+                  "unknown",
+                  "warn"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "anomaly": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "changed": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "changed_days": {
+                    "type": [
+                      "number"
+                    ]
+                  },
+                  "drift": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "failed": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "stale_days": {
+                    "type": [
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "anomaly",
+                  "changed",
+                  "changed_days",
+                  "drift",
+                  "failed",
+                  "stale_days"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "next_command": {
+            "type": [
+              "string"
+            ]
+          },
+          "next_reason": {
+            "type": [
+              "string"
+            ]
+          },
+          "notes": {
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "provenance": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "fetched_utc": {
+                    "type": [
+                      "null"
+                    ]
+                  },
+                  "from_cache": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "stale": {
+                    "type": [
+                      "boolean"
+                    ]
+                  }
+                },
+                "required": [
+                  "fetched_utc",
+                  "from_cache",
+                  "stale"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "rows": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "activity_status": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "changed": {
+                      "type": [
+                        "boolean"
+                      ]
+                    },
+                    "changed_window_days": {
+                      "type": [
+                        "integer"
+                      ]
+                    },
+                    "drift": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "expected_owner": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "findings": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "health": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "item_id": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "last_activity": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "action": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "detail": {
+                              "additionalProperties": {
+                                "type": [
+                                  "integer",
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "object"
+                              ]
+                            },
+                            "inferred": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "item_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "model": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "profile": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "source": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "tenant_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "when": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "who": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "workspace_id": {
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "action",
+                            "detail",
+                            "inferred",
+                            "item_id",
+                            "model",
+                            "profile",
+                            "source",
+                            "tenant_id",
+                            "when",
+                            "who",
+                            "workspace_id"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "null",
+                        "object"
+                      ]
+                    },
+                    "last_publish": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "action": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "detail": {
+                              "additionalProperties": {
+                                "type": [
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "object"
+                              ]
+                            },
+                            "inferred": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "item_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "model": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "profile": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "source": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "tenant_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "when": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "who": {
+                              "type": [
+                                "null",
+                                "string"
+                              ]
+                            },
+                            "workspace_id": {
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "action",
+                            "detail",
+                            "inferred",
+                            "item_id",
+                            "model",
+                            "profile",
+                            "source",
+                            "tenant_id",
+                            "when",
+                            "who",
+                            "workspace_id"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "null",
+                        "object"
+                      ]
+                    },
+                    "model": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "modified_utc": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "next_run_utc": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "notes": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "owner": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "owner_drift": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "profile": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "refresh": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "anomaly": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "answered": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "duration_seconds": {
+                              "type": [
+                                "null",
+                                "number"
+                              ]
+                            },
+                            "durations": {
+                              "items": {
+                                "type": [
+                                  "number"
+                                ]
+                              },
+                              "type": [
+                                "array"
+                              ]
+                            },
+                            "latest": {
+                              "anyOf": [
+                                {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "duration_seconds": {
+                                      "type": [
+                                        "null",
+                                        "number"
+                                      ]
+                                    },
+                                    "end_utc": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    },
+                                    "error": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "id": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "refresh_type": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "start_utc": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "state": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "status": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "duration_seconds",
+                                    "end_utc",
+                                    "error",
+                                    "id",
+                                    "refresh_type",
+                                    "start_utc",
+                                    "state",
+                                    "status"
+                                  ]
+                                }
+                              ],
+                              "type": [
+                                "null",
+                                "object"
+                              ]
+                            },
+                            "runs": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "state": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "states": {
+                              "items": {
+                                "type": [
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "array"
+                              ]
+                            },
+                            "status": {
+                              "enum": [
+                                "read"
+                              ],
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "trailing_average_seconds": {
+                              "type": [
+                                "null",
+                                "number"
+                              ]
+                            },
+                            "trailing_window": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "undated_failures": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "when_utc": {
+                              "type": [
+                                "null",
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "anomaly",
+                            "answered",
+                            "duration_seconds",
+                            "durations",
+                            "latest",
+                            "runs",
+                            "state",
+                            "states",
+                            "status",
+                            "trailing_average_seconds",
+                            "trailing_window",
+                            "undated_failures",
+                            "when_utc"
+                          ]
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "unavailable"
+                              ],
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "status"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "object"
+                      ]
+                    },
+                    "type": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "unknown": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "workspace": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "workspace_id": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "activity_status",
+                    "changed",
+                    "changed_window_days",
+                    "drift",
+                    "expected_owner",
+                    "findings",
+                    "health",
+                    "item_id",
+                    "last_activity",
+                    "last_publish",
+                    "model",
+                    "modified_utc",
+                    "next_run_utc",
+                    "notes",
+                    "owner",
+                    "owner_drift",
+                    "profile",
+                    "refresh",
+                    "type",
+                    "unknown",
+                    "workspace",
+                    "workspace_id"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "schema": {
+            "type": [
+              "integer"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "in_scope": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "model": {
+                    "type": [
+                      "null"
+                    ]
+                  },
+                  "profiles": {
+                    "type": [
+                      "integer"
+                    ]
+                  }
+                },
+                "required": [
+                  "in_scope",
+                  "model",
+                  "profiles"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "estate"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "unreadable": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "scope": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "scope"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "worst": {
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "count",
+          "counts",
+          "error",
+          "filters",
+          "next_command",
+          "next_reason",
+          "notes",
+          "provenance",
+          "rows",
+          "schema",
+          "schema_version",
+          "scope",
+          "unanswered",
+          "unreadable",
+          "worst"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "type": [
+              "integer"
+            ]
+          },
+          "counts": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "fail": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "ok": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "unknown": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "warn": {
+                    "type": [
+                      "integer"
+                    ]
+                  }
+                },
+                "required": [
+                  "fail",
+                  "ok",
+                  "unknown",
+                  "warn"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "anomaly": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "changed": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "changed_days": {
+                    "type": [
+                      "number"
+                    ]
+                  },
+                  "drift": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "failed": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "stale_days": {
+                    "type": [
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "anomaly",
+                  "changed",
+                  "changed_days",
+                  "drift",
+                  "failed",
+                  "stale_days"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "next_command": {
+            "type": [
+              "string"
+            ]
+          },
+          "next_reason": {
+            "type": [
+              "string"
+            ]
+          },
+          "notes": {
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "provenance": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "fetched_utc": {
+                    "type": [
+                      "string"
+                    ]
+                  },
+                  "from_cache": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "stale": {
+                    "type": [
+                      "boolean"
+                    ]
+                  }
+                },
+                "required": [
+                  "fetched_utc",
+                  "from_cache",
+                  "stale"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "rows": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "activity_status": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "changed": {
+                      "type": [
+                        "boolean"
+                      ]
+                    },
+                    "changed_window_days": {
+                      "type": [
+                        "integer"
+                      ]
+                    },
+                    "drift": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "expected_owner": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "findings": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "health": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "item_id": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "last_activity": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "action": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "detail": {
+                              "additionalProperties": {
+                                "type": [
+                                  "integer",
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "object"
+                              ]
+                            },
+                            "inferred": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "item_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "model": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "profile": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "source": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "tenant_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "when": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "who": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "workspace_id": {
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "action",
+                            "detail",
+                            "inferred",
+                            "item_id",
+                            "model",
+                            "profile",
+                            "source",
+                            "tenant_id",
+                            "when",
+                            "who",
+                            "workspace_id"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "null",
+                        "object"
+                      ]
+                    },
+                    "last_publish": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "action": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "detail": {
+                              "additionalProperties": {
+                                "type": [
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "object"
+                              ]
+                            },
+                            "inferred": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "item_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "model": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "profile": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "source": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "tenant_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "when": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "who": {
+                              "type": [
+                                "null",
+                                "string"
+                              ]
+                            },
+                            "workspace_id": {
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "action",
+                            "detail",
+                            "inferred",
+                            "item_id",
+                            "model",
+                            "profile",
+                            "source",
+                            "tenant_id",
+                            "when",
+                            "who",
+                            "workspace_id"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "null",
+                        "object"
+                      ]
+                    },
+                    "model": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "modified_utc": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "next_run_utc": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "notes": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "owner": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "owner_drift": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "profile": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "refresh": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "anomaly": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "answered": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "duration_seconds": {
+                              "type": [
+                                "null",
+                                "number"
+                              ]
+                            },
+                            "durations": {
+                              "items": {
+                                "type": [
+                                  "number"
+                                ]
+                              },
+                              "type": [
+                                "array"
+                              ]
+                            },
+                            "latest": {
+                              "anyOf": [
+                                {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "duration_seconds": {
+                                      "type": [
+                                        "null",
+                                        "number"
+                                      ]
+                                    },
+                                    "end_utc": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    },
+                                    "error": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "id": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "refresh_type": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "start_utc": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "state": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "status": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "duration_seconds",
+                                    "end_utc",
+                                    "error",
+                                    "id",
+                                    "refresh_type",
+                                    "start_utc",
+                                    "state",
+                                    "status"
+                                  ]
+                                }
+                              ],
+                              "type": [
+                                "null",
+                                "object"
+                              ]
+                            },
+                            "runs": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "state": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "states": {
+                              "items": {
+                                "type": [
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "array"
+                              ]
+                            },
+                            "status": {
+                              "enum": [
+                                "read"
+                              ],
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "trailing_average_seconds": {
+                              "type": [
+                                "null",
+                                "number"
+                              ]
+                            },
+                            "trailing_window": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "undated_failures": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "when_utc": {
+                              "type": [
+                                "null",
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "anomaly",
+                            "answered",
+                            "duration_seconds",
+                            "durations",
+                            "latest",
+                            "runs",
+                            "state",
+                            "states",
+                            "status",
+                            "trailing_average_seconds",
+                            "trailing_window",
+                            "undated_failures",
+                            "when_utc"
+                          ]
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "unavailable"
+                              ],
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "status"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "object"
+                      ]
+                    },
+                    "type": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "unknown": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "workspace": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "workspace_id": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "activity_status",
+                    "changed",
+                    "changed_window_days",
+                    "drift",
+                    "expected_owner",
+                    "findings",
+                    "health",
+                    "item_id",
+                    "last_activity",
+                    "last_publish",
+                    "model",
+                    "modified_utc",
+                    "next_run_utc",
+                    "notes",
+                    "owner",
+                    "owner_drift",
+                    "profile",
+                    "refresh",
+                    "type",
+                    "unknown",
+                    "workspace",
+                    "workspace_id"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "schema": {
+            "type": [
+              "integer"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "in_scope": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "model": {
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  },
+                  "profiles": {
+                    "type": [
+                      "integer"
+                    ]
+                  }
+                },
+                "required": [
+                  "in_scope",
+                  "model",
+                  "profiles"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "failed"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "unreadable": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "scope": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "scope"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "worst": {
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "count",
+          "counts",
+          "error",
+          "filters",
+          "next_command",
+          "next_reason",
+          "notes",
+          "provenance",
+          "rows",
+          "schema",
+          "schema_version",
+          "scope",
+          "unanswered",
+          "unreadable",
+          "worst"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "type": [
+              "integer"
+            ]
+          },
+          "counts": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "fail": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "ok": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "unknown": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "warn": {
+                    "type": [
+                      "integer"
+                    ]
+                  }
+                },
+                "required": [
+                  "fail",
+                  "ok",
+                  "unknown",
+                  "warn"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "filters": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "anomaly": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "changed": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "changed_days": {
+                    "type": [
+                      "number"
+                    ]
+                  },
+                  "drift": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "failed": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "stale_days": {
+                    "type": [
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "anomaly",
+                  "changed",
+                  "changed_days",
+                  "drift",
+                  "failed",
+                  "stale_days"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "next_command": {
+            "type": [
+              "string"
+            ]
+          },
+          "next_reason": {
+            "type": [
+              "string"
+            ]
+          },
+          "notes": {
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "provenance": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "fetched_utc": {
+                    "type": [
+                      "string"
+                    ]
+                  },
+                  "from_cache": {
+                    "type": [
+                      "boolean"
+                    ]
+                  },
+                  "stale": {
+                    "type": [
+                      "boolean"
+                    ]
+                  }
+                },
+                "required": [
+                  "fetched_utc",
+                  "from_cache",
+                  "stale"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "rows": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "activity_status": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "changed": {
+                      "type": [
+                        "boolean"
+                      ]
+                    },
+                    "changed_window_days": {
+                      "type": [
+                        "integer"
+                      ]
+                    },
+                    "drift": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "expected_owner": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "findings": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "health": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "item_id": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "last_activity": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "action": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "detail": {
+                              "additionalProperties": {
+                                "type": [
+                                  "integer",
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "object"
+                              ]
+                            },
+                            "inferred": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "item_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "model": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "profile": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "source": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "tenant_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "when": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "who": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "workspace_id": {
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "action",
+                            "detail",
+                            "inferred",
+                            "item_id",
+                            "model",
+                            "profile",
+                            "source",
+                            "tenant_id",
+                            "when",
+                            "who",
+                            "workspace_id"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "null",
+                        "object"
+                      ]
+                    },
+                    "last_publish": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "action": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "detail": {
+                              "additionalProperties": {
+                                "type": [
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "object"
+                              ]
+                            },
+                            "inferred": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "item_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "model": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "profile": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "source": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "tenant_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "when": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "who": {
+                              "type": [
+                                "null",
+                                "string"
+                              ]
+                            },
+                            "workspace_id": {
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "action",
+                            "detail",
+                            "inferred",
+                            "item_id",
+                            "model",
+                            "profile",
+                            "source",
+                            "tenant_id",
+                            "when",
+                            "who",
+                            "workspace_id"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "null",
+                        "object"
+                      ]
+                    },
+                    "model": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "modified_utc": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "next_run_utc": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "notes": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "owner": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "owner_drift": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "profile": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "refresh": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "anomaly": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "answered": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "duration_seconds": {
+                              "type": [
+                                "null",
+                                "number"
+                              ]
+                            },
+                            "durations": {
+                              "items": {
+                                "type": [
+                                  "number"
+                                ]
+                              },
+                              "type": [
+                                "array"
+                              ]
+                            },
+                            "latest": {
+                              "anyOf": [
+                                {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "duration_seconds": {
+                                      "type": [
+                                        "null",
+                                        "number"
+                                      ]
+                                    },
+                                    "end_utc": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    },
+                                    "error": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "id": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "refresh_type": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "start_utc": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "state": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "status": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "duration_seconds",
+                                    "end_utc",
+                                    "error",
+                                    "id",
+                                    "refresh_type",
+                                    "start_utc",
+                                    "state",
+                                    "status"
+                                  ]
+                                }
+                              ],
+                              "type": [
+                                "null",
+                                "object"
+                              ]
+                            },
+                            "runs": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "state": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "states": {
+                              "items": {
+                                "type": [
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "array"
+                              ]
+                            },
+                            "status": {
+                              "enum": [
+                                "read"
+                              ],
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "trailing_average_seconds": {
+                              "type": [
+                                "null",
+                                "number"
+                              ]
+                            },
+                            "trailing_window": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "undated_failures": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "when_utc": {
+                              "type": [
+                                "null",
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "anomaly",
+                            "answered",
+                            "duration_seconds",
+                            "durations",
+                            "latest",
+                            "runs",
+                            "state",
+                            "states",
+                            "status",
+                            "trailing_average_seconds",
+                            "trailing_window",
+                            "undated_failures",
+                            "when_utc"
+                          ]
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "unavailable"
+                              ],
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "status"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "object"
+                      ]
+                    },
+                    "type": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "unknown": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "workspace": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "workspace_id": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "activity_status",
+                    "changed",
+                    "changed_window_days",
+                    "drift",
+                    "expected_owner",
+                    "findings",
+                    "health",
+                    "item_id",
+                    "last_activity",
+                    "last_publish",
+                    "model",
+                    "modified_utc",
+                    "next_run_utc",
+                    "notes",
+                    "owner",
+                    "owner_drift",
+                    "profile",
+                    "refresh",
+                    "type",
+                    "unknown",
+                    "workspace",
+                    "workspace_id"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "schema": {
+            "type": [
+              "integer"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "scope": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "in_scope": {
+                    "type": [
+                      "integer"
+                    ]
+                  },
+                  "model": {
+                    "type": [
+                      "string"
+                    ]
+                  },
+                  "profiles": {
+                    "type": [
+                      "integer"
+                    ]
+                  }
+                },
+                "required": [
+                  "in_scope",
+                  "model",
+                  "profiles"
+                ]
+              }
+            ],
+            "type": [
+              "object"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "model"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "unreadable": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "scope": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "scope"
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "detail": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "workspace": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "detail",
+                    "workspace"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "worst": {
+            "type": [
+              "string"
+            ]
+          }
+        },
+        "required": [
+          "count",
+          "counts",
+          "error",
+          "filters",
+          "next_command",
+          "next_reason",
+          "notes",
+          "provenance",
+          "rows",
+          "schema",
+          "schema_version",
+          "scope",
+          "unanswered",
+          "unreadable",
+          "worst"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "type": [
+              "integer"
+            ]
+          },
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "rows": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "activity_status": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "changed": {
+                      "type": [
+                        "boolean"
+                      ]
+                    },
+                    "changed_window_days": {
+                      "type": [
+                        "integer"
+                      ]
+                    },
+                    "drift": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "expected_owner": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "findings": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "health": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "item_id": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "last_activity": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "action": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "detail": {
+                              "additionalProperties": {
+                                "type": [
+                                  "integer",
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "object"
+                              ]
+                            },
+                            "inferred": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "item_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "model": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "profile": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "source": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "tenant_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "when": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "who": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "workspace_id": {
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "action",
+                            "detail",
+                            "inferred",
+                            "item_id",
+                            "model",
+                            "profile",
+                            "source",
+                            "tenant_id",
+                            "when",
+                            "who",
+                            "workspace_id"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "null",
+                        "object"
+                      ]
+                    },
+                    "last_publish": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "action": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "detail": {
+                              "additionalProperties": {
+                                "type": [
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "object"
+                              ]
+                            },
+                            "inferred": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "item_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "model": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "profile": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "source": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "tenant_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "when": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "who": {
+                              "type": [
+                                "null",
+                                "string"
+                              ]
+                            },
+                            "workspace_id": {
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "action",
+                            "detail",
+                            "inferred",
+                            "item_id",
+                            "model",
+                            "profile",
+                            "source",
+                            "tenant_id",
+                            "when",
+                            "who",
+                            "workspace_id"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "null",
+                        "object"
+                      ]
+                    },
+                    "model": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "modified_utc": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "next_run_utc": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "notes": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "owner": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "owner_drift": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "profile": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "refresh": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "anomaly": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "answered": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "duration_seconds": {
+                              "type": [
+                                "null",
+                                "number"
+                              ]
+                            },
+                            "durations": {
+                              "items": {
+                                "type": [
+                                  "number"
+                                ]
+                              },
+                              "type": [
+                                "array"
+                              ]
+                            },
+                            "latest": {
+                              "anyOf": [
+                                {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "duration_seconds": {
+                                      "type": [
+                                        "null",
+                                        "number"
+                                      ]
+                                    },
+                                    "end_utc": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    },
+                                    "error": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "id": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "refresh_type": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "start_utc": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "state": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "status": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "duration_seconds",
+                                    "end_utc",
+                                    "error",
+                                    "id",
+                                    "refresh_type",
+                                    "start_utc",
+                                    "state",
+                                    "status"
+                                  ]
+                                }
+                              ],
+                              "type": [
+                                "null",
+                                "object"
+                              ]
+                            },
+                            "runs": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "state": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "states": {
+                              "items": {
+                                "type": [
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "array"
+                              ]
+                            },
+                            "status": {
+                              "enum": [
+                                "read"
+                              ],
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "trailing_average_seconds": {
+                              "type": [
+                                "null",
+                                "number"
+                              ]
+                            },
+                            "trailing_window": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "undated_failures": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "when_utc": {
+                              "type": [
+                                "null",
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "anomaly",
+                            "answered",
+                            "duration_seconds",
+                            "durations",
+                            "latest",
+                            "runs",
+                            "state",
+                            "states",
+                            "status",
+                            "trailing_average_seconds",
+                            "trailing_window",
+                            "undated_failures",
+                            "when_utc"
+                          ]
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "unavailable"
+                              ],
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "status"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "object"
+                      ]
+                    },
+                    "type": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "unknown": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "workspace": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "workspace_id": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "activity_status",
+                    "changed",
+                    "changed_window_days",
+                    "drift",
+                    "expected_owner",
+                    "findings",
+                    "health",
+                    "item_id",
+                    "last_activity",
+                    "last_publish",
+                    "model",
+                    "modified_utc",
+                    "next_run_utc",
+                    "notes",
+                    "owner",
+                    "owner_drift",
+                    "profile",
+                    "refresh",
+                    "type",
+                    "unknown",
+                    "workspace",
+                    "workspace_id"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "schema": {
+            "type": [
+              "integer"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "profile"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "count",
+          "error",
+          "rows",
+          "schema",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "type": [
+              "integer"
+            ]
+          },
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "rows": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "activity_status": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "changed": {
+                      "type": [
+                        "boolean"
+                      ]
+                    },
+                    "changed_window_days": {
+                      "type": [
+                        "integer"
+                      ]
+                    },
+                    "drift": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "expected_owner": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "findings": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "health": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "item_id": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "last_activity": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "action": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "detail": {
+                              "additionalProperties": {
+                                "type": [
+                                  "integer",
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "object"
+                              ]
+                            },
+                            "inferred": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "item_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "model": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "profile": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "source": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "tenant_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "when": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "who": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "workspace_id": {
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "action",
+                            "detail",
+                            "inferred",
+                            "item_id",
+                            "model",
+                            "profile",
+                            "source",
+                            "tenant_id",
+                            "when",
+                            "who",
+                            "workspace_id"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "null",
+                        "object"
+                      ]
+                    },
+                    "last_publish": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "action": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "detail": {
+                              "additionalProperties": {
+                                "type": [
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "object"
+                              ]
+                            },
+                            "inferred": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "item_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "model": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "profile": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "source": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "tenant_id": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "when": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "who": {
+                              "type": [
+                                "null",
+                                "string"
+                              ]
+                            },
+                            "workspace_id": {
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "action",
+                            "detail",
+                            "inferred",
+                            "item_id",
+                            "model",
+                            "profile",
+                            "source",
+                            "tenant_id",
+                            "when",
+                            "who",
+                            "workspace_id"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "null",
+                        "object"
+                      ]
+                    },
+                    "model": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "modified_utc": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "next_run_utc": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "notes": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "owner": {
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "owner_drift": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "profile": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "refresh": {
+                      "anyOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "anomaly": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "answered": {
+                              "type": [
+                                "boolean"
+                              ]
+                            },
+                            "duration_seconds": {
+                              "type": [
+                                "null",
+                                "number"
+                              ]
+                            },
+                            "durations": {
+                              "items": {
+                                "type": [
+                                  "number"
+                                ]
+                              },
+                              "type": [
+                                "array"
+                              ]
+                            },
+                            "latest": {
+                              "anyOf": [
+                                {
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "duration_seconds": {
+                                      "type": [
+                                        "null",
+                                        "number"
+                                      ]
+                                    },
+                                    "end_utc": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    },
+                                    "error": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "id": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "refresh_type": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "start_utc": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "state": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    },
+                                    "status": {
+                                      "type": [
+                                        "string"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "duration_seconds",
+                                    "end_utc",
+                                    "error",
+                                    "id",
+                                    "refresh_type",
+                                    "start_utc",
+                                    "state",
+                                    "status"
+                                  ]
+                                }
+                              ],
+                              "type": [
+                                "null",
+                                "object"
+                              ]
+                            },
+                            "runs": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "state": {
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "states": {
+                              "items": {
+                                "type": [
+                                  "string"
+                                ]
+                              },
+                              "type": [
+                                "array"
+                              ]
+                            },
+                            "status": {
+                              "enum": [
+                                "read"
+                              ],
+                              "type": [
+                                "string"
+                              ]
+                            },
+                            "trailing_average_seconds": {
+                              "type": [
+                                "null",
+                                "number"
+                              ]
+                            },
+                            "trailing_window": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "undated_failures": {
+                              "type": [
+                                "integer"
+                              ]
+                            },
+                            "when_utc": {
+                              "type": [
+                                "null",
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "anomaly",
+                            "answered",
+                            "duration_seconds",
+                            "durations",
+                            "latest",
+                            "runs",
+                            "state",
+                            "states",
+                            "status",
+                            "trailing_average_seconds",
+                            "trailing_window",
+                            "undated_failures",
+                            "when_utc"
+                          ]
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "status": {
+                              "enum": [
+                                "unavailable"
+                              ],
+                              "type": [
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "status"
+                          ]
+                        }
+                      ],
+                      "type": [
+                        "object"
+                      ]
+                    },
+                    "type": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "unknown": {
+                      "items": {
+                        "type": [
+                          "string"
+                        ]
+                      },
+                      "type": [
+                        "array"
+                      ]
+                    },
+                    "workspace": {
+                      "type": [
+                        "string"
+                      ]
+                    },
+                    "workspace_id": {
+                      "type": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "activity_status",
+                    "changed",
+                    "changed_window_days",
+                    "drift",
+                    "expected_owner",
+                    "findings",
+                    "health",
+                    "item_id",
+                    "last_activity",
+                    "last_publish",
+                    "model",
+                    "modified_utc",
+                    "next_run_utc",
+                    "notes",
+                    "owner",
+                    "owner_drift",
+                    "profile",
+                    "refresh",
+                    "type",
+                    "unknown",
+                    "workspace",
+                    "workspace_id"
+                  ]
+                }
+              ],
+              "type": [
+                "object"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          },
+          "schema": {
+            "type": [
+              "integer"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "scope"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "count",
+          "error",
+          "rows",
+          "schema",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "config"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      },
+      {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": [
+              "string"
+            ]
+          },
+          "schema_version": {
+            "type": [
+              "integer"
+            ]
+          },
+          "unanswered": {
+            "enum": [
+              [
+                "usage"
+              ]
+            ],
+            "items": {
+              "type": [
+                "string"
+              ]
+            },
+            "type": [
+              "array"
+            ]
+          }
+        },
+        "required": [
+          "error",
+          "schema_version",
+          "unanswered"
+        ]
+      }
+    ],
+    "type": [
+      "object"
+    ]
+  },
+  "exit_codes": [
+    0,
+    1,
+    2
+  ],
+  "format": 9
+}
